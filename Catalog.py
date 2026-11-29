@@ -244,6 +244,14 @@ class CatalogStore:
             self._insert(connection, catalog)
         return catalog
 
+    def ensure_standard(self, path: str | Path) -> None:
+        """Importiert die mitgelieferte Vorlage einmalig in die lokale Datenbank."""
+        with self._connect(write=True) as connection:
+            installed = connection.execute("SELECT 1 FROM catalogs WHERE id = ?", (STANDARD_ID,)).fetchone()
+            if installed is None:
+                template = Catalog(STANDARD_ID, STANDARD_SHEET, read_standard_excel(path))
+                self._insert(connection, template)
+
     def get_catalog(self, catalog_id: str) -> Catalog:
         with self._connect() as connection:
             return self._get(connection, catalog_id)
@@ -259,6 +267,12 @@ class CatalogStore:
         with self._connect(write=True) as connection:
             source = self._get(connection, catalog_id)
             copied = Catalog(uuid4().hex, title, source.entries)
+            self._insert(connection, copied)
+        return copied
+
+    def copy_snapshot(self, snapshot: Catalog, title: str) -> Catalog:
+        copied = Catalog(uuid4().hex, _required_text(title, "Katalogname"), snapshot.entries)
+        with self._connect(write=True) as connection:
             self._insert(connection, copied)
         return copied
 
