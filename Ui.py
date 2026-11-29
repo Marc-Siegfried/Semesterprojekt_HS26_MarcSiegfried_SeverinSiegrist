@@ -7,6 +7,7 @@ from functools import lru_cache
 from gzip import compress
 from hashlib import sha256
 from html import escape
+import json
 from pathlib import Path
 import sys
 from tarfile import TarError, open as open_tar
@@ -16,12 +17,13 @@ from uuid import uuid4
 import streamlit as st
 
 from Catalog import (
-    CatalogEntry, CatalogError, CatalogStore, POSITION_UNITS, Selection,
+    Catalog, CatalogEntry, CatalogError, CatalogStore, POSITION_UNITS, Selection,
     SwitchDecision, switch_selection,
 )
 from Cost_calculator import DEFAULT_VAT_RATE, ModelQuantities, Position, PositionCost, Status, calculate_costs
+from Export import ExportVariant, export_excel, export_pdf
 from Geometry import UnsupportedGeometry, mesh_for
-from Ifc_reader import ElementGroup, IfcImportError, IfcModel, model_quantities, open_ifc
+from Ifc_reader import ElementGroup, IfcImportError, IfcModel, model_quantities, open_ifc, valid_ifc_guid
 from Quantities import summarize_quantities
 
 
@@ -29,6 +31,9 @@ PROJECT_DIR = Path(__file__).resolve().parent
 WALL_INSIDE = (Position.INTERIOR_PLASTER, Position.INTERIOR_PAINT)
 WALL_OUTSIDE = (Position.FACADE, Position.EXTERIOR_PLASTER, Position.EXTERIOR_PAINT)
 ASSIGNMENT = {"ifc": "IFC-Zuordnung übernehmen", "inside": "Innenwand", "outside": "Aussenwand"}
+PROJECT_FORMAT = "ifc-kostenrechner-projekt"
+PROJECT_VERSION = 1
+PROJECT_CATALOG_ID = "project-snapshot"
 
 
 VIEW_HTML = """
@@ -330,6 +335,28 @@ class Variant:
     land: Decimal | None = Decimal(0)
 
 
+class ProjectError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class ModelReference:
+    guid: str | None
+    name: str | None
+    group: ElementGroup
+    wall_override: bool | None = None
+
+
+@dataclass(frozen=True)
+class SavedProject:
+    project_guid: str
+    references: tuple[ModelReference, ...]
+    catalog: Catalog | None
+    variants: dict[str, Variant]
+    active_variant_id: str
+    vat_rate: Decimal
+
+
 @dataclass
 class Workspace:
     signature: str
@@ -343,10 +370,14 @@ class Workspace:
     variants: dict[str, Variant] = field(default_factory=lambda: {"initial": Variant("Variante 1")})
     active_variant_id: str = "initial"
     comparison: bool = False
+    export_open: bool = False
+    export_revision: int = 0
     pending: PendingChange | None = None
     widget_revision: int = 0
     vat_rate: Decimal = DEFAULT_VAT_RATE
     notice: str = ""
+    catalog_snapshot: Catalog | None = None
+    model_review: list[dict[str, str]] = field(default_factory=list)
 
     @property
     def active_variant(self) -> Variant:
@@ -474,6 +505,177 @@ def _decimal(text: str, label: str, *, optional: bool = False) -> Decimal | None
     return value
 
 
+def _workspace_catalog(work: Workspace, store: CatalogStore, catalog_id: str) -> Catalog | None:
+    if catalog_id == PROJECT_CATALOG_ID and work.catalog_snapshot is not None:
+        return replace(work.catalog_snapshot, catalog_id=PROJECT_CATALOG_ID)
+    return store.get_catalog(catalog_id) if catalog_id else None
+
+
+def _entry_data(entry: CatalogEntry) -> dict:
+    return {
+        "entry_id": entry.entry_id, "position": entry.position.value, "material": entry.material,
+        "unit": entry.unit, "net_price": str(entry.net_price), "note": entry.note,
+    }
+
+
+def _save_project(work: Workspace, store: CatalogStore) -> bytes:
+    if not valid_ifc_guid(work.model.project_guid):
+        raise ProjectError("Die IFC-Datei enthält keine eindeutige, gültige Projekt-GUID.")
+    catalog = (work.catalog_snapshot if work.catalog_id == PROJECT_CATALOG_ID
+               else _workspace_catalog(work, store, work.catalog_id))
+    catalog_data = None
+    if catalog is not None:
+        catalog_data = {"id": catalog.catalog_id, "title": catalog.title, "entries": [_entry_data(entry) for entry in catalog.entries]}
+
+    variants = {}
+    for key, variant in work.variants.items():
+        variants[key] = {
+            "name": variant.name, "land": str(variant.land) if variant.land is not None else None,
+            "selections": {
+                position.value: {
+                    "entry": _entry_data(selection.entry) if selection.entry is not None else None,
+                    "special_active": selection.special_active,
+                    "special_price": str(selection.special_price) if selection.special_price is not None else None,
+                }
+                for position, selection in variant.selections.items()
+            },
+        }
+    document = {
+        "format": PROJECT_FORMAT, "version": PROJECT_VERSION, "project_guid": work.model.project_guid,
+        "elements": [
+            {"guid": part.guid, "name": part.name, "group": part.group.value, "wall_override": work.wall_overrides.get(part.entity_id)}
+            for part in work.model.elements
+        ],
+        "catalog": catalog_data, "variants": variants, "active_variant": work.active_variant_id,
+        "vat_rate": str(work.vat_rate),
+    }
+    return json.dumps(document, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
+
+
+def _project_money(value, label: str, *, optional: bool = False) -> Decimal | None:
+    if value is None and optional:
+        return None
+    if not isinstance(value, str) or not value.strip():
+        raise ProjectError(f"Ungültiger Wert für {label} in der Projektdatei.")
+    return _decimal(value, label)
+
+
+def _saved_entry(data: dict) -> CatalogEntry:
+    return CatalogEntry(
+        data["entry_id"], Position(data["position"]), data["material"], data["unit"],
+        _project_money(data["net_price"], "Einheitspreis"), data["note"],
+    )
+
+
+def _read_project(contents: bytes) -> SavedProject:
+    def unique_keys(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ProjectError("Die Projektdatei enthält doppelte Felder.")
+        return result
+
+    try:
+        data = json.loads(contents.decode("utf-8-sig"), object_pairs_hook=unique_keys)
+        if data["format"] != PROJECT_FORMAT:
+            raise ProjectError("Die Datei ist kein IFC-Kostenrechner-Projekt.")
+        if type(data["version"]) is not int or data["version"] != PROJECT_VERSION:
+            raise ProjectError("Diese Version der Projektdatei wird nicht unterstützt.")
+        guid = data["project_guid"]
+        if not valid_ifc_guid(guid):
+            raise ProjectError("Die Projektdatei enthält keine gültige Projekt-GUID.")
+        if not isinstance(data["elements"], list):
+            raise TypeError("Bauteilreferenzen")
+
+        references = []
+        for item in data["elements"]:
+            ref = ModelReference(item["guid"], item["name"], ElementGroup(item["group"]), item["wall_override"])
+            if any(value is not None and not isinstance(value, str) for value in (ref.guid, ref.name)):
+                raise TypeError("Bauteilreferenz")
+            if ref.wall_override is not None and (type(ref.wall_override) is not bool or ref.group != ElementGroup.WALL):
+                raise TypeError("Wandzuordnung")
+            references.append(ref)
+
+        catalog = None
+        if data["catalog"] is not None:
+            source = data["catalog"]
+            if not all(isinstance(source[key], str) and source[key].strip() for key in ("id", "title")):
+                raise TypeError("Katalogbezug")
+            if not isinstance(source["entries"], list):
+                raise TypeError("Katalogeinträge")
+            entries = tuple(_saved_entry(entry) for entry in source["entries"])
+            if len({entry.entry_id for entry in entries}) != len(entries):
+                raise ProjectError("Der gespeicherte Katalog enthält doppelte Positions-IDs.")
+            catalog = Catalog(source["id"], source["title"], entries)
+
+        variants = {}
+        for key, source in data["variants"].items():
+            name = source["name"]
+            if not key or not isinstance(name, str) or not name.strip():
+                raise TypeError("Variantenname")
+            selections = {}
+            for item, value in source["selections"].items():
+                position = Position(item)
+                if position not in POSITION_UNITS or type(value["special_active"]) is not bool:
+                    raise TypeError("Preiseinstellung")
+                entry = _saved_entry(value["entry"]) if value["entry"] is not None else None
+                if entry is not None and catalog is None:
+                    raise ProjectError("Eine Materialauswahl hat keinen gespeicherten Preiskatalog.")
+                selections[position] = Selection(
+                    position, PROJECT_CATALOG_ID if catalog is not None else "", entry,
+                    value["special_active"], _project_money(value["special_price"], "Sonderpreis", optional=True),
+                )
+            variants[key] = Variant(name, selections, _project_money(source["land"], "Grundstücksbetrag", optional=True))
+        active = data["active_variant"]
+        if not isinstance(active, str) or active not in variants:
+            raise ProjectError("Die aktive Variante fehlt in der Projektdatei.")
+        rate = _project_money(data["vat_rate"], "Mehrwertsteuersatz")
+        return SavedProject(guid, tuple(references), catalog, variants, active, rate)
+    except ProjectError:
+        raise
+    except (ValueError, TypeError, AttributeError, KeyError, RecursionError) as error:
+        raise ProjectError("Die Projektdatei ist beschädigt oder enthält ungültige Angaben.") from error
+
+
+def _restore_project(work: Workspace, saved: SavedProject):
+    previous = {}
+    current = {}
+    review = []
+
+    def report(reason, part):
+        review.append({"Hinweis": reason, "GUID": part.guid or "–", "Bauteil": part.name or part.group.value})
+
+    for part in saved.references:
+        if valid_ifc_guid(part.guid):
+            previous.setdefault(part.guid, []).append(part)
+        else:
+            report("GUID fehlt oder ist ungültig (Projektdatei)", part)
+    for part in work.model.elements:
+        if valid_ifc_guid(part.guid):
+            current.setdefault(part.guid, []).append(part)
+        else:
+            report("GUID fehlt oder ist ungültig (gewählte IFC)", part)
+
+    for guid in dict.fromkeys((*previous, *current)):
+        old, new = previous.get(guid, ()), current.get(guid, ())
+        if len(old) > 1 or len(new) > 1:
+            report("Mehrdeutige GUID · keine Wandzuordnung übernommen", (new or old)[0])
+        elif not old:
+            report("Neues Bauteil", new[0])
+        elif not new:
+            report("Bauteil aus der Projektdatei fehlt in der IFC", old[0])
+        elif old[0].group != new[0].group:
+            report("Bauteilgruppe geändert · Zuordnung prüfen", new[0])
+        elif old[0].wall_override is not None:
+            work.wall_overrides[new[0].entity_id] = old[0].wall_override
+
+    work.model_review = review
+    work.catalog_snapshot = saved.catalog
+    work.catalog_id = PROJECT_CATALOG_ID if saved.catalog is not None else ""
+    work.variants = saved.variants
+    work.active_variant_id = saved.active_variant_id
+    work.vat_rate = saved.vat_rate
+
+
 def _distinct_labels(names: dict[str, str]) -> dict[str, str]:
     counts = Counter(names.values())
     return {key: f"{name} · {key[:8]}" if counts[name] > 1 else name for key, name in names.items()}
@@ -553,11 +755,42 @@ def _comparison_html(work: Workspace, quantities: ModelQuantities) -> str:
     """
 
 
+def _toggle_export(work: Workspace):
+    work.export_open = not work.export_open
+    if work.export_open:
+        work.export_revision += 1
+
+
+def _export_controls(work: Workspace, quantities: ModelQuantities, labels: dict[str, str]):
+    with st.container(border=True):
+        st.subheader("Ergebnisse exportieren")
+        selected = st.multiselect(
+            "Varianten für den Export", list(labels), default=[work.active_variant_id], format_func=labels.__getitem__,
+            key=f"export-{work.signature}-{work.export_revision}-{work.widget_revision}-{work.active_variant_id}",
+        )
+        if not selected:
+            st.caption("Wählt mindestens eine Variante.")
+            return
+        reports = []
+        for variant_id in selected:
+            variant = work.variants[variant_id]
+            reports.append(ExportVariant(
+                labels[variant_id], _costs_for_variant(variant, quantities, work.vat_rate),
+                {position: selection.entry.material for position, selection in variant.selections.items() if selection.entry is not None},
+                frozenset(position for position, selection in variant.selections.items() if selection.special_active),
+            ))
+        excel, pdf = st.columns(2)
+        excel.download_button("Excel herunterladen", export_excel(reports, work.filename), file_name="IFC-Kostenvergleich.xlsx",
+                              mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")
+        pdf.download_button("PDF herunterladen", export_pdf(reports, work.filename), file_name="IFC-Kostenvergleich.pdf",
+                            mime="application/pdf", on_click="ignore")
+
+
 def _variant_controls(work: Workspace, quantities: ModelQuantities):
     labels = _variant_labels(work)
     options = list(labels)
     key = f"variant-{work.signature}-{work.widget_revision}"
-    picker, compare = st.columns(2, vertical_alignment="bottom")
+    picker, compare, exports = st.columns((1.5, 1, 1), vertical_alignment="bottom")
     picker.selectbox(
         "Aktive Variante", options, index=options.index(work.active_variant_id), format_func=labels.__getitem__,
         key=key, disabled=work.pending is not None,
@@ -565,6 +798,8 @@ def _variant_controls(work: Workspace, quantities: ModelQuantities):
     )
     label = "Variantenvergleich ausblenden" if work.comparison else "Variantenvergleich anzeigen"
     compare.button(label, key="toggle-variant-comparison", on_click=lambda: setattr(work, "comparison", not work.comparison))
+    export_label = "Exportbereich ausblenden" if work.export_open else "Ergebnisse exportieren"
+    exports.button(export_label, key="toggle-result-export", on_click=_toggle_export, args=(work,))
 
     if work.pending is None:
         with st.expander("Variante anlegen oder kopieren"):
@@ -589,6 +824,8 @@ def _variant_controls(work: Workspace, quantities: ModelQuantities):
     if work.comparison:
         st.subheader("Variantenvergleich")
         st.html(_comparison_html(work, quantities))
+    if work.export_open:
+        _export_controls(work, quantities, labels)
 
 
 def _selection(work: Workspace, position: Position, variant_id: str | None = None) -> Selection:
@@ -618,7 +855,8 @@ def _request_change(work: Workspace, change: PendingChange):
 def _choose_catalog(work: Workspace, target_id: str, store: CatalogStore):
     if target_id == work.catalog_id:
         return
-    available = {entry.entry_id: entry for entry in store.get_catalog(target_id).entries} if target_id else {}
+    target = _workspace_catalog(work, store, target_id)
+    available = {entry.entry_id: entry for entry in target.entries} if target is not None else {}
     targets = {}
     for variant_id, variant in work.variants.items():
         for position, selection in variant.selections.items():
@@ -678,19 +916,20 @@ def _sync_edited_entry(work: Workspace, entry: CatalogEntry):
 
 def _catalog_editor(work: Workspace, store: CatalogStore, catalog):
     with st.expander("Katalog verwalten"):
+        saved_prices = catalog is not None and catalog.catalog_id == PROJECT_CATALOG_ID
         if catalog:
             with st.form("copy-catalog"):
                 name = st.text_input("Name der Kopie")
                 if st.form_submit_button("Katalog kopieren"):
                     try:
-                        copy = store.copy_catalog(catalog.catalog_id, name)
+                        copy = store.copy_snapshot(catalog, name) if saved_prices else store.copy_catalog(catalog.catalog_id, name)
                     except CatalogError as error:
                         st.error(str(error))
                     else:
                         work.notice = f"«{copy.title}» wurde erstellt und kann ausgewählt werden."
                         work.widget_revision += 1
                         st.rerun()
-        if catalog and not catalog.is_standard:
+        if catalog and not catalog.is_standard and not saved_prices:
             entries = {entry.entry_id: entry for entry in catalog.entries}
             chosen = st.selectbox(
                 "Eintrag bearbeiten", list(entries), index=None, placeholder="Eintrag auswählen",
@@ -800,8 +1039,10 @@ def _price_editor(work: Workspace, catalog, position: Position):
 def _show_costs(work: Workspace, quantities: ModelQuantities, store: CatalogStore):
     st.subheader("Katalog und Kosten")
     catalogs = dict(store.list_catalogs())
+    if work.catalog_snapshot is not None:
+        catalogs[PROJECT_CATALOG_ID] = work.catalog_snapshot.title + " · gespeicherter Preisstand"
     labels = _distinct_labels(catalogs)
-    catalog = store.get_catalog(work.catalog_id) if work.catalog_id else None
+    catalog = _workspace_catalog(work, store, work.catalog_id)
     options = ["", *catalogs]
     key = f"catalog-{work.signature}-{work.widget_revision}"
     st.selectbox(
@@ -861,7 +1102,23 @@ def _show_costs(work: Workspace, quantities: ModelQuantities, store: CatalogStor
 
 def _current_workspace() -> Workspace | None:
     work = st.session_state.get("ifc_workspace")
-    if work is None or hasattr(work, "variants"):
+    if work is None:
+        return work
+    if not hasattr(work.model, "project_guid"):
+        uploaded = st.session_state.get("ifc-upload")
+        original = uploaded.getvalue() if uploaded is not None else None
+        if original is not None and sha256(original).hexdigest() == work.signature:
+            work.model = model_quantities(open_ifc(original))
+        else:
+            work.model = IfcModel(work.model.schema, work.model.elements)
+    if hasattr(work, "variants"):
+        if not hasattr(work, "model_review"):
+            work.model_review = []
+        if not hasattr(work, "catalog_snapshot"):
+            work.catalog_snapshot = None
+        if not hasattr(work, "export_open"):
+            work.export_open = False
+            work.export_revision = 0
         return work
     pending = work.pending
     migrated = Workspace(
@@ -876,9 +1133,71 @@ def _current_workspace() -> Workspace | None:
     return migrated
 
 
+def _install_project(work: Workspace, saved: SavedProject):
+    _restore_project(work, saved)
+    st.session_state["ifc_workspace"] = work
+    st.session_state.pop("project_pending_model", None)
+    st.session_state.pop("ifc_declined", None)
+    st.session_state["ifc_upload_revision"] = st.session_state.get("ifc_upload_revision", 0) + 1
+    st.session_state["project_upload_revision"] = st.session_state.get("project_upload_revision", 0) + 1
+    st.session_state["project_notice"] = "Projekt geöffnet. Die gespeicherten Preise und Varianten wurden wiederhergestellt."
+    st.rerun()
+
+
+def _project_controls(store: CatalogStore):
+    work = _current_workspace()
+    pending = st.session_state.get("project_pending_model")
+    revision = st.session_state.get("project_upload_revision", 0)
+    with st.expander("Projekt speichern oder öffnen", expanded=pending is not None):
+        if work is not None:
+            if work.pending is not None:
+                st.caption("Schliesst zuerst die laufende Sonderpreisentscheidung ab, um das Projekt zu speichern.")
+            else:
+                try:
+                    contents = _save_project(work, store)
+                except (ProjectError, CatalogError) as error:
+                    st.caption(str(error))
+                else:
+                    st.download_button("Projekt speichern", contents, file_name="IFC-Kostenrechner-Projekt.json", mime="application/json")
+
+        if pending is not None:
+            candidate, saved = pending
+            st.warning("Die gewählte IFC hat eine andere Projekt-GUID als die Projektdatei.")
+            st.caption(f"Gespeichert: {saved.project_guid} · Gewählte IFC: {candidate.model.project_guid}")
+            accept, cancel = st.columns(2)
+            if accept.button("Andere IFC verwenden", type="primary"):
+                _install_project(candidate, saved)
+            if cancel.button("Öffnen abbrechen"):
+                st.session_state.pop("project_pending_model", None)
+                st.session_state["project_upload_revision"] = revision + 1
+                st.session_state["project_notice"] = "Projektöffnung abgebrochen. Die bisherige Kalkulation bleibt aktiv."
+                st.rerun()
+            return
+
+        project_file = st.file_uploader("Projektdatei (.json)", type=("json",), key=f"project-file-{revision}")
+        model_file = st.file_uploader("Zugehörige IFC4-Datei", type=("ifc",), key=f"project-model-{revision}")
+        if st.button("Projekt öffnen", disabled=project_file is None or model_file is None):
+            try:
+                saved = _read_project(project_file.getvalue())
+                contents = model_file.getvalue()
+                candidate = prepare_workspace(model_file.name, contents, sha256(contents).hexdigest())
+                if candidate.model.project_guid is None:
+                    raise ProjectError("Die gewählte IFC hat keine eindeutige, gültige Projekt-GUID. Bitte wählt eine andere Datei.")
+            except (ProjectError, IfcImportError) as error:
+                st.error(str(error))
+                return
+            if candidate.model.project_guid == saved.project_guid:
+                _install_project(candidate, saved)
+            else:
+                st.session_state["project_pending_model"] = (candidate, saved)
+                st.rerun()
+
+
 def _upload_model():
     work = _current_workspace()
-    uploaded = st.file_uploader("IFC4-Datei", type=("ifc",), key="ifc-upload")
+    revision = st.session_state.get("ifc_upload_revision", 0)
+    key = "ifc-upload" if revision == 0 else f"ifc-upload-{revision}"
+    uploaded = st.file_uploader("IFC4-Datei", type=("ifc",), key=key)
     if uploaded is None:
         st.session_state.pop("ifc_declined", None)
         return work
@@ -919,12 +1238,27 @@ def run():
         </style>
     """)
     st.title("IFC-Kostenrechner")
-    work = _upload_model()
+    store = CatalogStore(PROJECT_DIR / "Materials.db")
+    try:
+        store.ensure_standard(PROJECT_DIR / "Standardpreiskatalog.xlsx")
+    except CatalogError as error:
+        st.warning(f"Standardpreiskatalog.xlsx konnte nicht automatisch eingerichtet werden. {error}")
+    project_region = st.container()
+    work = _current_workspace() if st.session_state.get("project_pending_model") is not None else _upload_model()
+    with project_region:
+        _project_controls(store)
+    notice = st.session_state.pop("project_notice", None)
+    if notice:
+        st.info(notice)
     if work is None:
         st.caption("Wählt eine IFC4-Datei, um das Modell zu prüfen und Kosten zu berechnen.")
         return
     model = effective_model(work)
     quantities = summarize_quantities(model)
+    if work.model_review:
+        st.warning("Beim Abgleich von Projektdatei und IFC gibt es Bauteile zur Prüfung.")
+        with st.expander("Modellabgleich anzeigen"):
+            st.dataframe(work.model_review, hide_index=True)
     _variant_controls(work, quantities)
     left, right = st.columns([1.08, 1], gap="large")
     with left:
@@ -932,7 +1266,7 @@ def run():
             show_viewer(work, model)
     with right:
         try:
-            _show_costs(work, quantities, CatalogStore(PROJECT_DIR / "Materials.db"))
+            _show_costs(work, quantities, store)
         except CatalogError as error:
             st.error(str(error))
 
