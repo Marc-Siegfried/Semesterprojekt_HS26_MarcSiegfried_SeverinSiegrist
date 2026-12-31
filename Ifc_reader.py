@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
+from re import fullmatch
 
 import ifcopenshell
 from ifcopenshell.util.element import get_pset, get_type
@@ -44,6 +45,11 @@ class IfcElement:
 class IfcModel:
     schema: str
     elements: tuple[IfcElement, ...]
+    project_guid: str | None = None
+
+
+def valid_ifc_guid(value: str | None) -> bool:
+    return isinstance(value, str) and fullmatch(r"[0-3][0-9A-Za-z_$]{21}", value) is not None
 
 
 def _area_scale(unit) -> Decimal | None:
@@ -141,7 +147,9 @@ def model_quantities(model: ifcopenshell.file) -> IfcModel:
                     area_issue=area_issue,
                 )
             )
-    return IfcModel(model.schema, tuple(elements))
+    projects = model.by_type("IfcProject")
+    guid = projects[0].GlobalId if len(projects) == 1 else None
+    return IfcModel(model.schema, tuple(elements), guid if valid_ifc_guid(guid) else None)
 
 
 def read_ifc(contents: bytes) -> IfcModel:
