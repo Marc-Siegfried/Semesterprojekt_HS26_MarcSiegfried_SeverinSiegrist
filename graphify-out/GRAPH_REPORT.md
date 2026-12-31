@@ -1,7 +1,7 @@
 # Graph Report - SP_HS26_Siegfried_Siegrist  (2026-12-31)
 
 ## Corpus Check
-- 24 files · ~21,035 words
+- 25 files · ~21,346 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 2, .bat 2, .toml 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d32dc4d1`
+- Built from commit: `f28e1ae1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
