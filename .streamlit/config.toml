@@ -12,6 +12,10 @@ borderColor = "#D3D9C1"
 baseRadius = "0.25rem"
 buttonRadius = "0.25rem"
 showWidgetBorder = true
+greenColor = "#5E8C3A"
+greenTextColor = "#5E8C3A"
+orangeColor = "#E08A1E"
+orangeTextColor = "#E08A1E"
 headingFontSizes = ["1.75rem", "1.35rem", "1.1rem"]
 
 [theme.sidebar]

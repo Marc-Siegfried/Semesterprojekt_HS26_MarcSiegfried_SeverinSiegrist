@@ -33,17 +33,17 @@ Alternativ könnt ihr die Anwendung in PowerShell starten. Öffnet die angezeigt
 ## Eine Kalkulation erstellen
 
 1. Unter **Projekte** öffnet ihr ein bestehendes Projekt oder erfasst Nummer und Namen eines neuen Projekts. Ein Klick auf das Projektfeld öffnet das Projekt. Es bleibt offen, wenn ihr zur Projektliste zurückkehrt. In der Kopfzeile enthält **App-Einstellungen** den Standard-MwSt.-Satz für neue Projekte. Den Satz des offenen Projekts könnt ihr dort unter **Projektdaten** ändern. Zwischen den Arbeitsschritten wechselt ihr im linken Balken.
-2. Wählt den **Preiskatalog** für alle Varianten. Ihr könnt den mitgelieferten Standard verwenden oder eigene Kataloge erstellen, kopieren und in der App bearbeiten. Beim Wechsel seht ihr, welche Zuweisungen und Sonderpreise übernommen werden. Entscheidend sind Kostenposition, Material-ID und Einheit.
-3. Importiert das **IFC-Modell** einmalig. Die App speichert es lokal und öffnet es beim nächsten Besuch mit dem Projekt.
-4. Unter **Kosten** öffnet ihr eine Position und wählt ein Material oder System. Das Grundstück ist eine Pauschale und beginnt bei CHF 0. Mit **＋** erstellt ihr Varianten mit eigenen Werten oder kopiert die Werte einer bestehenden Variante. Der Viewer hebt die ausgewählten Flächen hervor. Wenn die IFC-Seite einer Wand offen ist, zeigt er die möglichen Flächen und einen Hinweis. Über Geschoss- und Elementfilter grenzt ihr die Ansicht ein.
-5. Im **Variantenvergleich** seht ihr die ausgewählten Varianten nebeneinander.
+2. Unter **Grundlagen** wählt ihr links den **Preiskatalog** für alle Varianten. Ihr könnt den mitgelieferten Standard verwenden oder mit **Neuer Katalog** eigene Kataloge erstellen, kopieren und in der App bearbeiten. Beim Wechsel seht ihr, welche Zuweisungen und Sonderpreise übernommen werden. Entscheidend sind Kostenposition, Material-ID und Einheit.
+3. Rechts auf derselben Seite importiert ihr das **IFC-Modell** einmalig. Die App speichert es lokal und öffnet es beim nächsten Besuch mit dem Projekt.
+4. Unter **Kosten** öffnet ihr links eine Position und wählt ein Material oder System. Das Grundstück ist ein Pauschalpreis und beginnt bei CHF 0. Mit **＋** erstellt ihr Varianten mit eigenen Werten oder kopiert die Werte einer bestehenden Variante. Der Viewer rechts hebt die ausgewählten Flächen hervor. Wenn die IFC-Seite einer Wand offen ist, zeigt er die möglichen Flächen und einen Hinweis. Über Geschoss- und Elementfilter grenzt ihr die Ansicht ein.
+5. Im **Variantenvergleich** blendet ihr Varianten über die Reiter ein und aus. Ein grünes Quadrat steht für vollständige, ein oranges für unvollständige Beträge. Unten steht, was noch fehlt.
 6. Unter **Export** wählt ihr Varianten und ladet die Ergebnisse als Excel oder PDF herunter.
 
 ## Mengen und Kosten
 
 Die Anwendung übernimmt brauchbare Flächen aus der IFC-Datei. Bei fehlenden Flächen versucht sie eine geometrische Nachberechnung für senkrechte Wände mit rechteckigem Grundriss und für rechteckige Fenster. Wandöffnungen werden dabei einmal abgezogen. Die Herkunft der Menge steht in den Modelldetails. Die Klassifizierung als Innen- oder Aussenwand folgt der IFC-Eigenschaft `IsExternal`. Fehlende Zuordnungen, nicht bestimmbare Mengen und fehlende Preise bleiben offen. Die bekannten Teilkosten erscheinen als unvollständige Zwischensumme.
 
-Die Kalkulation verwendet Netto-Einheitspreise in CHF. Positionsbeträge und Mehrwertsteuerbetrag werden auf fünf Rappen gerundet. Der anfängliche Mehrwertsteuersatz von **8,1 %** ist im Programm einstellbar.
+Die Kalkulation verwendet Einheitspreise in CHF ohne MwSt. Positionsbeträge und Mehrwertsteuerbetrag werden auf fünf Rappen gerundet. Der anfängliche Mehrwertsteuersatz von **8,1 %** ist im Programm einstellbar.
 
 ## Dateien im Repository
 

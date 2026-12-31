@@ -68,7 +68,7 @@ class Project:
     def from_data(cls, data: dict, catalog: Catalog | None):
         project = cls(
             id=data["id"], number=data["number"], name=data["name"], vat_rate=Decimal(data["vat_rate"]),
-            step=data["step"], catalog_id=data["catalog_id"], ifc_name=data["ifc_name"],
+            step=1 if data["step"] == 2 else data["step"], catalog_id=data["catalog_id"], ifc_name=data["ifc_name"],
             ifc_digest=data["ifc_digest"], ifc_guid=data["ifc_guid"],
             position=Position[data["position"]] if data["position"] else None,
             active_variant_id=data["active_variant_id"],

@@ -22,6 +22,10 @@ class Position(StrEnum):
     LAND = "Grundstück"
 
 
+# Positionen mit direkt eingegebenem Betrag statt Menge mal Preis.
+LUMP_SUMS = frozenset({Position.LAND})
+
+
 class Status(StrEnum):
     COMPLETE = "Vollständig"
     INCOMPLETE = "Unvollständig"

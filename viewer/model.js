@@ -1,6 +1,6 @@
 const views = new WeakMap();
 const numbers = new Intl.NumberFormat("de-CH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const colors = { IfcWall: 0x9ba78d, IfcWindow: 0x789f8b, IfcDoor: 0x927159 };
+const colors = { IfcWall: 0xd3d5d8, IfcWindow: 0x8db8dc, IfcDoor: 0xa8784c };
 const orange = 0xe87319;
 
 function append(parent, tag, value = "") {
@@ -173,8 +173,8 @@ function setModel(state, THREE) {
     canvas.setAttribute("aria-label", "3D-Modell");
     viewport.replaceChildren(canvas);
     const scene = state.scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf7f8f3);
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x606d55, 2));
+    scene.background = new THREE.Color(0xffffff);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x8c8c8c, 2));
     const light = new THREE.DirectionalLight(0xffffff, 2);
     light.position.set(20, 40, 30);
     scene.add(light);
@@ -190,7 +190,7 @@ function setModel(state, THREE) {
     };
     for (const part of meshes) {
         const geometry = geometryFor(part.mesh);
-        const color = colors[part.group] ?? 0xaeb3a5;
+        const color = colors[part.group] ?? 0xb8babc;
         const material = new THREE.MeshStandardMaterial({ color, flatShading: true, side: THREE.DoubleSide });
         const mesh = new THREE.Mesh(geometry, material);
         mesh.userData.id = part.id;
