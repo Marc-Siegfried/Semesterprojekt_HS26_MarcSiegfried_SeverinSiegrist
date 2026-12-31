@@ -1,1 +1,15 @@
-meineumgebung/
+# Lokale Python-Umgebung
+/.venv/
+__pycache__/
+
+# Lokale IFC-Projekte und Preiskataloge
+/.ifc-projekte/
+*.ifc
+/Materials.db
+/Materials.db-*
+
+# Generierte Graphify-Dateien
+/graphify-out/cache/ast/
+/graphify-out/cache/last_query_stamp
+/graphify-out/converted/
+/graphify-out/20??-??-??/

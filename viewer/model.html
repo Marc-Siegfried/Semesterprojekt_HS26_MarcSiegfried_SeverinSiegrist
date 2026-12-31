@@ -1,0 +1,16 @@
+<section class="viewer">
+  <div class="controls">
+    <label>Ansicht <select class="mode"><option value="all">Ganzes Gebäude</option><option value="selection">Nur Auswahl</option></select></label>
+    <details class="storey-menu"><summary>Geschosse</summary><div class="storeys"></div></details>
+    <details class="type-menu"><summary>Elementtypen</summary><div class="types"></div></details>
+    <button class="reset-selection" type="button" hidden>Objektauswahl aufheben</button>
+  </div>
+  <div class="viewport" role="region" aria-label="IFC-3D-Modell"></div>
+  <p class="viewer-status" role="status">3D-Modell wird geladen …</p>
+  <p class="position-highlight" aria-live="polite"></p>
+  <button class="toggle-details" type="button" aria-expanded="false">Modelldetails anzeigen</button>
+  <section class="model-details" hidden aria-label="Modelldetails">
+    <div class="parts-list"></div>
+    <div class="part-details" aria-live="polite"></div>
+  </section>
+</section>
