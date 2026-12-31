@@ -4,7 +4,7 @@ set "IFC_APP_DIR=%~dp0"
 powershell.exe -NoProfile -Command ^
   "$ErrorActionPreference = 'Stop'; $lock = $null;" ^
   "try {" ^
-  "  $envDir = Join-Path $env:IFC_APP_DIR '.venv-machbarkeit'; $record = Join-Path $envDir 'ifc-launch.json';" ^
+  "  $envDir = Join-Path $env:IFC_APP_DIR '.venv'; $record = Join-Path $envDir 'ifc-launch.json';" ^
   "  if (!(Test-Path -LiteralPath $envDir -PathType Container)) { Write-Host 'Kein Starter-Prozess vorhanden.'; exit 0 };" ^
   "  $lock = [IO.File]::Open((Join-Path $envDir 'ifc-launch.lock'), 'OpenOrCreate', 'ReadWrite', 'None');" ^
   "  if (!(Test-Path -LiteralPath $record)) { Write-Host 'Kein Starter-Prozess vorhanden.'; exit 0 };" ^

@@ -1,62 +1,77 @@
-# Graph Report - SP_HS26_Siegfried_Siegrist  (2026-10-04)
+# Graph Report - SP_HS26_Siegfried_Siegrist  (2026-12-31)
 
 ## Corpus Check
-- 13 files · ~10,634 words
+- 24 files · ~21,035 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 2 file(s) not represented in the graph (top: (none) 2)
+- Unclassified: 6 file(s) not represented in the graph (top: (none) 2, .bat 2, .toml 1)
 
 ## Summary
-- 65 nodes · 53 edges · 14 communities (8 shown, 6 thin omitted)
-- Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
+- 312 nodes · 713 edges · 21 communities (12 shown, 9 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 84 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `14b670b9`
+- Built from commit: `d32dc4d1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - What You Must Do When Invoked
-- /graphify
+- CatalogStore
 - graphify reference: extra exports and benchmark
 - graphify reference: query, path, explain
 - graphify reference: add a URL and watch a folder
 - graphify reference: commit hook and native CLAUDE.md integration
 - graphify reference: incremental update and cluster-only
-- Step 3 - Extract entities and relationships
+- ProjectStore
 - graphify reference: GitHub clone and cross-repo merge
 - graphify reference: transcribe video and audio
 - AGENTS.md
 - extraction-spec.md
-- README.md
+- IFC-Kostenrechner
+- Ui.py
+- Export.py
+- Model_view.py
+- Catalog.py
+- model.js
+- Standardpreiskatalog_daece970.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `What You Must Do When Invoked` - 12 edges
-2. `/graphify` - 10 edges
-3. `graphify reference: extra exports and benchmark` - 8 edges
-4. `graphify reference: query, path, explain` - 5 edges
-5. `Step 3 - Extract entities and relationships` - 4 edges
-6. `graphify reference: add a URL and watch a folder` - 3 edges
-7. `graphify reference: commit hook and native CLAUDE.md integration` - 3 edges
-8. `graphify reference: incremental update and cluster-only` - 3 edges
-9. `graphify reference: GitHub clone and cross-repo merge` - 2 edges
-10. `graphify reference: transcribe video and audio` - 2 edges
+1. `Position` - 27 edges
+2. `Project` - 27 edges
+3. `ProjectStore` - 23 edges
+4. `run()` - 21 edges
+5. `CatalogStore` - 19 edges
+6. `Catalog` - 18 edges
+7. `CatalogError` - 15 edges
+8. `calculate_costs()` - 15 edges
+9. `prepare_model()` - 15 edges
+10. `Selection` - 13 edges
 
 ## Surprising Connections (you probably didn't know these)
-- None detected - all connections are within the same source files.
+- `_catalog_step()` --uses--> `CatalogError`  [INFERRED]
+  Ui.py → Catalog.py
+- `run()` --uses--> `CatalogError`  [INFERRED]
+  Ui.py → Catalog.py
+- `CatalogEntry` --uses--> `Position`  [INFERRED]
+  Catalog.py → Cost_calculator.py
+- `_match_catalog()` --uses--> `CatalogEntry`  [INFERRED]
+  Ui.py → Catalog.py
+- `Catalog` --uses--> `Position`  [INFERRED]
+  Catalog.py → Cost_calculator.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 6 thin omitted)
+## Communities (21 total, 9 thin omitted)
 
 ### Community 0 - "What You Must Do When Invoked"
-Cohesion: 0.18
-Nodes (11): Step 0 - GitHub repos and multi-path merge (only if a URL or several paths), Step 1 - Ensure graphify is installed, Step 2.5 - Video and audio (only if video files detected), Step 2 - Detect files, Step 4.5 - Graph health check (read-only integrity gate), Step 4 - Build graph, cluster, analyze, generate outputs, Step 5 - Label communities, Step 6 - Generate Obsidian vault (opt-in) + HTML (+3 more)
+Cohesion: 0.08
+Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
-### Community 1 - "/graphify"
-Cohesion: 0.20
-Nodes (9): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Usage (+1 more)
+### Community 1 - "CatalogStore"
+Cohesion: 0.17
+Nodes (8): Catalog, CatalogEntry, CatalogError, CatalogStore, _price(), read_standard_excel(), _required_text(), _catalog_editor()
 
 ### Community 2 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -78,23 +93,45 @@ Nodes (3): For git commit hook, For native CLAUDE.md integration, graphify refer
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
-### Community 7 - "Step 3 - Extract entities and relationships"
-Cohesion: 0.50
-Nodes (4): Part A - Structural extraction for code files, Part B - Semantic extraction (parallel subagents), Part C - Merge AST + semantic into final extraction, Step 3 - Extract entities and relationships
+### Community 12 - "IFC-Kostenrechner"
+Cohesion: 0.29
+Nodes (6): Dateien im Repository, Eine Kalkulation erstellen, IFC-Kostenrechner, Mengen und Kosten, Starten und stoppen, Unter Windows einrichten
+
+### Community 14 - "Ui.py"
+Cohesion: 0.15
+Nodes (32): Selection, switch_selection(), SwitchDecision, Status, IfcImportError, Project, Variant, _apply_catalog() (+24 more)
+
+### Community 15 - "Export.py"
+Cohesion: 0.09
+Nodes (21): as_decimal(), calculate_costs(), CostResult, known_sum(), Position, position_cost(), PositionCost, PriceSelection (+13 more)
+
+### Community 16 - "Model_view.py"
+Cohesion: 0.05
+Nodes (32): ModelQuantities, Quantity, calculate_area(), has_right_angles(), inside_wall_side(), matches_rectangle(), mesh_for(), projected_faces() (+24 more)
+
+### Community 18 - "model.js"
+Cohesion: 0.27
+Nodes (15): append(), bindControls(), checkboxes(), colors, isTarget(), loadThree(), numbers, passesFilters() (+7 more)
 
 ## Knowledge Gaps
-- **43 isolated node(s):** `Usage`, `What graphify is for`, `Step 0 - GitHub repos and multi-path merge (only if a URL or several paths)`, `Step 1 - Ensure graphify is installed`, `Step 2 - Detect files` (+38 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 55 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **51 isolated node(s):** `views`, `numbers`, `colors`, `Usage`, `What graphify is for` (+46 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 127 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `What You Must Do When Invoked` connect `What You Must Do When Invoked` to `/graphify`, `Step 3 - Extract entities and relationships`?**
-  _High betweenness centrality (0.112) - this node is a cross-community bridge._
-- **Why does `/graphify` connect `/graphify` to `What You Must Do When Invoked`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
-- **Why does `Step 3 - Extract entities and relationships` connect `Step 3 - Extract entities and relationships` to `What You Must Do When Invoked`?**
-  _High betweenness centrality (0.033) - this node is a cross-community bridge._
-- **What connects `Usage`, `What graphify is for`, `Step 0 - GitHub repos and multi-path merge (only if a URL or several paths)` to the rest of the system?**
-  _43 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Position` connect `Export.py` to `Model_view.py`, `CatalogStore`, `Catalog.py`, `Ui.py`?**
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+- **Why does `ProjectStore` connect `ProjectStore` to `Catalog.py`, `Ui.py`?**
+  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Why does `CatalogStore` connect `CatalogStore` to `Catalog.py`, `Ui.py`?**
+  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+- **Are the 16 inferred relationships involving `Position` (e.g. with `Catalog` and `CatalogEntry`) actually correct?**
+  _`Position` has 16 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 19 inferred relationships involving `Project` (e.g. with `Catalog` and `Selection`) actually correct?**
+  _`Project` has 19 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 10 inferred relationships involving `ProjectStore` (e.g. with `_catalog_step()` and `_comparison_step()`) actually correct?**
+  _`ProjectStore` has 10 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 4 inferred relationships involving `run()` (e.g. with `CatalogError` and `IfcImportError`) actually correct?**
+  _`run()` has 4 INFERRED edges - model-reasoned connections that need verification._

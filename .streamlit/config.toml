@@ -1,0 +1,15 @@
+[server]
+fileWatcherType = "poll"
+runOnSave = true
+
+[theme]
+base = "light"
+primaryColor = "#607653"
+backgroundColor = "#FDF7D7"
+secondaryBackgroundColor = "#F5E0AD"
+textColor = "#243124"
+borderColor = "#86936D"
+
+[theme.sidebar]
+backgroundColor = "#F5E0AD"
+secondaryBackgroundColor = "#FDF7D7"

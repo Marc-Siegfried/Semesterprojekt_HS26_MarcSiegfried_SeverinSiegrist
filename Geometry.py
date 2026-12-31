@@ -5,6 +5,7 @@ from math import isfinite, radians, sin
 import ifcopenshell.geom
 import numpy as np
 from ifcopenshell.util.shape import get_faces, get_shape_matrix, get_vertices
+from ifcopenshell.util.placement import get_local_placement
 from shapely.errors import ShapelyError
 from shapely.geometry import Polygon, box
 from shapely.ops import unary_union
@@ -107,8 +108,7 @@ def wall_area(element):
     return elevation.difference(opening_area).area
 
 
-def window_area(element):
-    vertices, faces, placement = mesh_for(element)
+def _window_rectangle(vertices, faces, placement):
     # Projiziere in die Rahmenebene des räumlich platzierten Fensters.
     axes = placement[:3, (0, 2)]
     projected = (vertices - placement[:3, 3]) @ axes
@@ -120,7 +120,92 @@ def window_area(element):
     rectangle = outline.minimum_rotated_rectangle
     if rectangle.geom_type != "Polygon" or not matches_rectangle(outline, rectangle) or not has_right_angles(outline):
         raise UnsupportedGeometry("Äussere Fensterkontur ist nicht rechteckig")
-    return rectangle.area
+    return rectangle
+
+
+def window_area(element):
+    return _window_rectangle(*mesh_for(element)).area
+
+
+def window_surface(vertices, faces, placement):
+    try:
+        rectangle = _window_rectangle(vertices, faces, placement)
+    except (UnsupportedGeometry, ShapelyError):
+        return None
+    origin = placement[:3, 3]
+    axes = placement[:3, (0, 2)]
+    normal = placement[:3, 1]
+    depth = np.median((vertices - origin) @ normal)
+    corners = np.asarray(rectangle.exterior.coords)[:4] @ axes.T + origin + depth * normal
+    return {"vertices": corners.tolist(), "faces": [[0, 1, 2], [0, 2, 3]]}, rectangle.area
+
+
+def wall_surfaces(vertices, faces, placement):
+    """Find the two parallel, vertical main faces of a straight wall."""
+    local = vertices - vertices[0]
+    footprint = projected_faces(local[:, :2], faces)
+    rectangle = footprint.minimum_rotated_rectangle
+    if rectangle.geom_type != "Polygon":
+        return None
+    corners = np.asarray(rectangle.exterior.coords)[:4]
+    edges = np.roll(corners, -1, axis=0) - corners
+    lengths = np.linalg.norm(edges, axis=1)
+    if lengths.max() < 1.2 * lengths.min():
+        return None
+    axis = edges[lengths.argmax()] / lengths.max()
+    normal = np.array([-axis[1], axis[0], 0])
+    # Bei mehrschichtigen Wänden kann der Grundriss durch Staffelungen vom Rechteck abweichen.
+    # Wenn die Platzierung zur Hauptrichtung passt, bleiben die Hauptflächen trotzdem bestimmbar.
+    placement_normal = placement[:3, 1]
+    if abs(placement_normal[2]) <= ANGLE and abs(normal @ placement_normal) >= .99:
+        normal = placement_normal
+    elif not matches_rectangle(footprint, rectangle):
+        return None
+    depth = local @ normal
+    triangles = vertices[faces]
+    areas = np.linalg.norm(np.cross(triangles[:, 1] - triangles[:, 0], triangles[:, 2] - triangles[:, 0]), axis=1) / 2
+    width_axis = np.cross(normal, (0, 0, 1))
+    elevation = projected_faces(np.column_stack((local @ width_axis, local[:, 2])), faces)
+    if elevation.is_empty:
+        return None
+    sides = []
+    for limit in (depth.min(), depth.max()):
+        mask = np.all(abs(depth[faces] - limit) <= DISTANCE, axis=1) & (areas > 1e-12)
+        if not np.any(mask):
+            return None
+        side_area = float(areas[mask].sum())
+        if side_area < .65 * elevation.area:
+            return None
+        sides.append((faces[mask].tolist(), side_area))
+    return sides, normal, np.array([depth.min(), depth.max()]) + vertices[0] @ normal
+
+
+def inside_wall_side(element, normal, limits, unit_scale):
+    """Use explicit IFC space-boundary planes to identify the room-facing side."""
+    matches = set()
+    for relation in element.ProvidesBoundaries:
+        space = relation.RelatingSpace
+        if (space is None or not space.is_a("IfcSpace")
+                or getattr(space, "PredefinedType", None) == "EXTERNAL"):
+            continue
+        connection = relation.ConnectionGeometry
+        surface = getattr(connection, "SurfaceOnRelatingElement", None)
+        if surface is None or not surface.is_a("IfcCurveBoundedPlane"):
+            continue
+        basis = surface.BasisSurface.Position
+        point = np.asarray(basis.Location.Coordinates, dtype=float)
+        direction = np.asarray(basis.Axis.DirectionRatios if basis.Axis else (0, 0, 1))
+        if space.ObjectPlacement is not None and not space.ObjectPlacement.is_a("IfcLocalPlacement"):
+            continue
+        placement = get_local_placement(space.ObjectPlacement)
+        if not np.isclose(abs((placement[:3, :3] @ direction) @ normal), 1, atol=ANGLE):
+            continue
+        world_point = (placement[:3, :3] @ point + placement[:3, 3]) * unit_scale
+        distances = abs(limits - world_point @ normal)
+        side = int(distances.argmin())
+        if distances[side] <= .01 and distances[1 - side] > .01:
+            matches.add(side)
+    return matches.pop() if len(matches) == 1 else None
 
 
 def calculate_area(element: ifcopenshell.entity_instance) -> float:
