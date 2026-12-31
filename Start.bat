@@ -6,8 +6,8 @@ if /i "%~1"=="--no-browser" set "IFC_APP_OPEN_BROWSER=0"
 powershell.exe -NoProfile -Command ^
   "$ErrorActionPreference = 'Stop'; $lock = $null;" ^
   "try {" ^
-  "  $envDir = Join-Path $env:IFC_APP_DIR '.venv-machbarkeit'; $python = Join-Path $envDir 'Scripts\python.exe';" ^
-  "  if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Python-Umgebung .venv-machbarkeit fehlt im Projektordner.' };" ^
+  "  $envDir = Join-Path $env:IFC_APP_DIR '.venv'; $python = Join-Path $envDir 'Scripts\python.exe';" ^
+  "  if (!(Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Python-Umgebung .venv fehlt. Folgt der Windows-Einrichtung in README.md.' };" ^
   "  $lock = [IO.File]::Open((Join-Path $envDir 'ifc-launch.lock'), 'OpenOrCreate', 'ReadWrite', 'None');" ^
   "  $record = Join-Path $envDir 'ifc-launch.json'; $log = Join-Path $envDir 'ifc-streamlit.log';" ^
   "  $url = 'http://127.0.0.1:8510'; $app = $null;" ^
