@@ -32,11 +32,11 @@ Alternativ könnt ihr die Anwendung in PowerShell starten. Öffnet die angezeigt
 
 ## Eine Kalkulation erstellen
 
-1. Unter **Projekte** öffnet ihr ein bestehendes Projekt oder erfasst Nummer und Namen eines neuen Projekts. **App-Einstellungen** enthält den Standard-MwSt.-Satz für neue Projekte. Den Satz eines einzelnen Projekts könnt ihr unter **Projektdaten** ändern.
+1. Unter **Projekte** öffnet ihr ein bestehendes Projekt oder erfasst Nummer und Namen eines neuen Projekts. Ein Klick auf das Projektfeld öffnet das Projekt. Es bleibt offen, wenn ihr zur Projektliste zurückkehrt. In der Kopfzeile enthält **App-Einstellungen** den Standard-MwSt.-Satz für neue Projekte. Den Satz des offenen Projekts könnt ihr dort unter **Projektdaten** ändern. Zwischen den Arbeitsschritten wechselt ihr im linken Balken.
 2. Wählt den **Preiskatalog** für alle Varianten. Ihr könnt den mitgelieferten Standard verwenden oder eigene Kataloge erstellen, kopieren und in der App bearbeiten. Beim Wechsel seht ihr, welche Zuweisungen und Sonderpreise übernommen werden. Entscheidend sind Kostenposition, Material-ID und Einheit.
 3. Importiert das **IFC-Modell** einmalig. Die App speichert es lokal und öffnet es beim nächsten Besuch mit dem Projekt.
-4. Unter **Positionen und Kosten** öffnet ihr eine Position und wählt ein Material oder System. Das Grundstück ist eine Pauschale und beginnt bei CHF 0. Mit **＋** erstellt ihr Varianten mit eigenen Werten oder kopiert die Werte einer bestehenden Variante. Der Viewer hebt die ausgewählten Flächen hervor. Wenn die IFC-Seite einer Wand offen ist, zeigt er die möglichen Flächen und einen Hinweis. Über Geschoss- und Elementfilter grenzt ihr die Ansicht ein.
-5. Im **Variantenvergleich** seht ihr die ausgewählten Varianten nebeneinander. Mit **Vergleich schliessen** kehrt ihr zur Kalkulation zurück.
+4. Unter **Kosten** öffnet ihr eine Position und wählt ein Material oder System. Das Grundstück ist eine Pauschale und beginnt bei CHF 0. Mit **＋** erstellt ihr Varianten mit eigenen Werten oder kopiert die Werte einer bestehenden Variante. Der Viewer hebt die ausgewählten Flächen hervor. Wenn die IFC-Seite einer Wand offen ist, zeigt er die möglichen Flächen und einen Hinweis. Über Geschoss- und Elementfilter grenzt ihr die Ansicht ein.
+5. Im **Variantenvergleich** seht ihr die ausgewählten Varianten nebeneinander.
 6. Unter **Export** wählt ihr Varianten und ladet die Ergebnisse als Excel oder PDF herunter.
 
 ## Mengen und Kosten
@@ -47,6 +47,6 @@ Die Kalkulation verwendet Netto-Einheitspreise in CHF. Positionsbeträge und Meh
 
 ## Dateien im Repository
 
-Der Programmcode und `Standardpreiskatalog.xlsx` dienen als gemeinsame Grundlage. [`.streamlit/config.toml`](.streamlit/config.toml) legt die Farben der Oberfläche und das automatische Neuladen bei Codeänderungen fest. Der IFC-Viewer liegt im Ordner `viewer`.
+Der Programmcode und `Standardpreiskatalog.xlsx` dienen als gemeinsame Grundlage. [`.streamlit/config.toml`](.streamlit/config.toml) legt die Farben und Rundungen der Oberfläche und das automatische Neuladen bei Codeänderungen fest. Der IFC-Viewer liegt im Ordner `viewer`.
 
 `Materials.db` enthält die lokalen Preiskataloge. Im Ordner `.ifc-projekte` speichert die App Projekte, Projektmodelle und den Standard-MwSt.-Satz. Eigene IFC-Dateien könnt ihr zum Beispiel unter `.ifc-projekte/testmodelle` ablegen. Diese Arbeitsdaten sind von Git ausgeschlossen.

@@ -173,7 +173,7 @@ function setModel(state, THREE) {
     canvas.setAttribute("aria-label", "3D-Modell");
     viewport.replaceChildren(canvas);
     const scene = state.scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xfdf7d7);
+    scene.background = new THREE.Color(0xf7f8f3);
     scene.add(new THREE.HemisphereLight(0xffffff, 0x606d55, 2));
     const light = new THREE.DirectionalLight(0xffffff, 2);
     light.position.set(20, 40, 30);

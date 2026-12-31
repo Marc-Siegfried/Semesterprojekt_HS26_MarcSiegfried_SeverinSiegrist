@@ -1,17 +1,17 @@
-# Graph Report - SP_HS26_Siegfried_Siegrist  (2026-12-31)
+# Graph Report - SemesterProjekt DT PROGR  (2026-12-31)
 
 ## Corpus Check
-- 25 files · ~21,346 words
+- 24 files · ~21,407 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 6 file(s) not represented in the graph (top: (none) 2, .bat 2, .toml 1)
 
 ## Summary
-- 312 nodes · 713 edges · 21 communities (12 shown, 9 thin omitted)
-- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 84 edges (avg confidence: 0.95)
+- 318 nodes · 731 edges · 21 communities (13 shown, 8 thin omitted)
+- Extraction: 88% EXTRACTED · 12% INFERRED · 0% AMBIGUOUS · INFERRED: 86 edges (avg confidence: 0.95)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f28e1ae1`
+- Built from commit: `f85df378`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -37,10 +37,10 @@
 - Standardpreiskatalog_daece970.md
 
 ## God Nodes (most connected - your core abstractions)
-1. `Position` - 27 edges
-2. `Project` - 27 edges
-3. `ProjectStore` - 23 edges
-4. `run()` - 21 edges
+1. `Project` - 28 edges
+2. `Position` - 27 edges
+3. `ProjectStore` - 24 edges
+4. `run()` - 20 edges
 5. `CatalogStore` - 19 edges
 6. `Catalog` - 18 edges
 7. `CatalogError` - 15 edges
@@ -53,25 +53,25 @@
   Ui.py → Catalog.py
 - `run()` --uses--> `CatalogError`  [INFERRED]
   Ui.py → Catalog.py
+- `_price_editor()` --uses--> `SwitchDecision`  [INFERRED]
+  Ui.py → Catalog.py
 - `CatalogEntry` --uses--> `Position`  [INFERRED]
   Catalog.py → Cost_calculator.py
 - `_match_catalog()` --uses--> `CatalogEntry`  [INFERRED]
   Ui.py → Catalog.py
-- `Catalog` --uses--> `Position`  [INFERRED]
-  Catalog.py → Cost_calculator.py
 
 ## Import Cycles
 - None detected.
 
-## Communities (21 total, 9 thin omitted)
+## Communities (21 total, 8 thin omitted)
 
 ### Community 0 - "What You Must Do When Invoked"
 Cohesion: 0.08
 Nodes (24): For /graphify add and --watch, For /graphify query, For the commit hook and native CLAUDE.md integration, For --update and --cluster-only, /graphify, Honesty Rules, Interpreter guard for subcommands, Part A - Structural extraction for code files (+16 more)
 
 ### Community 1 - "CatalogStore"
-Cohesion: 0.17
-Nodes (8): Catalog, CatalogEntry, CatalogError, CatalogStore, _price(), read_standard_excel(), _required_text(), _catalog_editor()
+Cohesion: 0.20
+Nodes (7): Catalog, CatalogEntry, CatalogError, CatalogStore, read_standard_excel(), _required_text(), _catalog_editor()
 
 ### Community 2 - "graphify reference: extra exports and benchmark"
 Cohesion: 0.22
@@ -98,16 +98,20 @@ Cohesion: 0.29
 Nodes (6): Dateien im Repository, Eine Kalkulation erstellen, IFC-Kostenrechner, Mengen und Kosten, Starten und stoppen, Unter Windows einrichten
 
 ### Community 14 - "Ui.py"
-Cohesion: 0.15
-Nodes (32): Selection, switch_selection(), SwitchDecision, Status, IfcImportError, Project, Variant, _apply_catalog() (+24 more)
+Cohesion: 0.14
+Nodes (34): ModelQuantities, Project, Variant, _app_settings(), _apply_catalog(), _catalog_step(), _chf(), _close_project() (+26 more)
 
 ### Community 15 - "Export.py"
-Cohesion: 0.09
-Nodes (21): as_decimal(), calculate_costs(), CostResult, known_sum(), Position, position_cost(), PositionCost, PriceSelection (+13 more)
+Cohesion: 0.10
+Nodes (20): as_decimal(), calculate_costs(), CostResult, known_sum(), Position, position_cost(), PositionCost, round_chf() (+12 more)
 
 ### Community 16 - "Model_view.py"
-Cohesion: 0.05
-Nodes (32): ModelQuantities, Quantity, calculate_area(), has_right_angles(), inside_wall_side(), matches_rectangle(), mesh_for(), projected_faces() (+24 more)
+Cohesion: 0.06
+Nodes (32): Quantity, calculate_area(), has_right_angles(), inside_wall_side(), matches_rectangle(), mesh_for(), projected_faces(), UnsupportedGeometry (+24 more)
+
+### Community 17 - "Catalog.py"
+Cohesion: 0.11
+Nodes (6): _price(), Selection, SpecialPriceDecisionRequired, switch_selection(), SwitchDecision, PriceSelection
 
 ### Community 18 - "model.js"
 Cohesion: 0.27
@@ -115,23 +119,23 @@ Nodes (15): append(), bindControls(), checkboxes(), colors, isTarget(), loadThre
 
 ## Knowledge Gaps
 - **51 isolated node(s):** `views`, `numbers`, `colors`, `Usage`, `What graphify is for` (+46 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 127 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **9 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 128 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **8 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Position` connect `Export.py` to `Model_view.py`, `CatalogStore`, `Catalog.py`, `Ui.py`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Why does `ProjectStore` connect `ProjectStore` to `Catalog.py`, `Ui.py`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+  _High betweenness centrality (0.037) - this node is a cross-community bridge._
 - **Why does `CatalogStore` connect `CatalogStore` to `Catalog.py`, `Ui.py`?**
-  _High betweenness centrality (0.034) - this node is a cross-community bridge._
+  _High betweenness centrality (0.033) - this node is a cross-community bridge._
+- **Are the 20 inferred relationships involving `Project` (e.g. with `Catalog` and `Selection`) actually correct?**
+  _`Project` has 20 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 16 inferred relationships involving `Position` (e.g. with `Catalog` and `CatalogEntry`) actually correct?**
   _`Position` has 16 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 19 inferred relationships involving `Project` (e.g. with `Catalog` and `Selection`) actually correct?**
-  _`Project` has 19 INFERRED edges - model-reasoned connections that need verification._
-- **Are the 10 inferred relationships involving `ProjectStore` (e.g. with `_catalog_step()` and `_comparison_step()`) actually correct?**
-  _`ProjectStore` has 10 INFERRED edges - model-reasoned connections that need verification._
+- **Are the 11 inferred relationships involving `ProjectStore` (e.g. with `_app_settings()` and `_catalog_step()`) actually correct?**
+  _`ProjectStore` has 11 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 4 inferred relationships involving `run()` (e.g. with `CatalogError` and `IfcImportError`) actually correct?**
   _`run()` has 4 INFERRED edges - model-reasoned connections that need verification._

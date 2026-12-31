@@ -1,10 +1,10 @@
-"""Gef?hrte Streamlit-Oberfl?che des IFC-Kostenrechners."""
+"""Geführte Streamlit-Oberfläche des IFC-Kostenrechners."""
 
 from collections import Counter
 from dataclasses import replace
 from decimal import Decimal, InvalidOperation
-from html import escape
 from pathlib import Path
+import re
 import sqlite3
 from uuid import uuid4
 
@@ -31,6 +31,15 @@ def _quantity_label(value, unit: str) -> str:
 
 def _chf(value: Decimal | None) -> str:
     return "Offen" if value is None else f"CHF {value:,.2f}".replace(",", "’")
+
+
+def _percent(value: Decimal) -> str:
+    return f"{value.normalize():f} %"
+
+
+def _plain(text: str) -> str:
+    """Eingegebenen Text ohne Markdown-Wirkung anzeigen."""
+    return re.sub(r"([\\`*_{}\[\]()#+\-.!$:~|<>])", r"\\\1", text)
 
 
 def _decimal(text: str, label: str, *, optional: bool = False) -> Decimal | None:
@@ -66,190 +75,124 @@ def _costs_for_variant(variant: Variant, quantities: ModelQuantities, vat_rate: 
 
 def _comparison_position(item: PositionCost, variant: Variant) -> str:
     selection = variant.selections.get(item.position)
-    details = []
+    lines = [f"**{_chf(item.net)}**"]
     if selection and selection.entry:
-        details.append(selection.entry.material)
+        lines.append(_plain(selection.entry.material))
     if item.unit_price is not None:
         per_unit = f"{_chf(item.unit_price)} / {item.unit}"
-        details.append(per_unit + (" · Sonderpreis" if selection and selection.special_active else ""))
+        lines.append(per_unit + (" · Sonderpreis" if selection and selection.special_active else ""))
     if item.status == Status.INCOMPLETE:
-        details.append("Unvollständig")
-    description = "".join(f"<small>{escape(line)}</small>" for line in details)
-    return f"<strong>{escape(_chf(item.net))}</strong>{description}"
+        lines.append("Unvollständig")
+    return "  \n".join(lines)
 
 
-def _comparison_html(work: Project, quantities: ModelQuantities, selected: list[str]) -> str:
+def _comparison_table(work: Project, quantities: ModelQuantities, selected: list[str]) -> dict[str, list[str]]:
     labels = _variant_labels(work)
     totals = {key: _costs_for_variant(work.variants[key], quantities, work.vat_rate) for key in selected}
-    columns = "".join(f"<th scope='col'>{escape(label)}</th>" for label in (labels[key] for key in selected))
-    rows = []
-    for index, item in enumerate(next(iter(totals.values())).positions):
-        if item.position == Position.LAND:
-            quantity = "Pauschal"
-        else:
-            quantity = _quantity_label(item.quantity, item.unit)
-            if item.quantity_incomplete and item.quantity is not None:
-                quantity += " · unvollständig"
-        cells = "".join(f"<td>{_comparison_position(result.positions[index], work.variants[key])}</td>"
-                        for key, result in totals.items())
-        rows.append(f"<tr><th scope='row'>{escape(item.position.value)}</th><td>{escape(quantity)}</td>{cells}</tr>")
-
-    summaries = (
-        ("Netto", (_chf(result.net) for result in totals.values())),
-        (f"MwSt. {work.vat_rate.normalize():f} %", (_chf(result.vat) for result in totals.values())),
-        ("Inkl. MwSt.", (_chf(result.gross) for result in totals.values())),
-        ("Status", ("Vollständig" if result.status == Status.COMPLETE else "Unvollständige Zwischensumme"
-                    for result in totals.values())),
-    )
-    for title, values in summaries:
-        cells = "".join(f"<td><strong>{escape(value)}</strong></td>" for value in values)
-        rows.append(f"<tr class='variant-total'><th scope='row' colspan='2'>{escape(title)}</th>{cells}</tr>")
-
-    return f"""
-    <style>
-      .variant-scroll {{ overflow-x: auto; border: 1px solid #86936d; border-radius: 10px; }}
-      .variant-table {{ width: 100%; border-collapse: collapse; font-size: .9rem; }}
-      .variant-table th, .variant-table td {{ min-width: 120px; padding: .65rem .8rem;
-         text-align: left; vertical-align: top; border-bottom: 1px solid #86936d; }}
-      .variant-table th:first-child {{ min-width: 165px; }}
-      .variant-table thead th, .variant-total {{ background: #f5e0ad; color: #243124; }}
-      .variant-table small {{ display: block; margin-top: .2rem; }}
-      .variant-table tr:last-child th, .variant-table tr:last-child td {{ border-bottom: 0; }}
-    </style>
-    <div class="variant-scroll" role="region" aria-label="Variantenvergleich" tabindex="0">
-      <table class="variant-table">
-        <thead><tr><th scope="col">Kostenposition</th><th scope="col">Menge</th>{columns}</tr></thead>
-        <tbody>{''.join(rows)}</tbody>
-      </table>
-    </div>
-    """
+    names, amounts = [], []
+    for item in next(iter(totals.values())).positions:
+        quantity = "Pauschal" if item.position == Position.LAND else _quantity_label(item.quantity, item.unit)
+        if item.position != Position.LAND and item.quantity_incomplete and item.quantity is not None:
+            quantity += " · unvollständig"
+        names.append(item.position.value)
+        amounts.append(quantity)
+    names += ["**Netto**", f"**MwSt. {_percent(work.vat_rate)}**", "**Inkl. MwSt.**", "**Status**"]
+    table = {"Kostenposition": names, "Menge": amounts + [""] * 4}
+    for key, result in totals.items():
+        header = _plain(labels[key])
+        if header in table:
+            header += " (Variante)"
+        status = "Vollständig" if result.status == Status.COMPLETE else "Unvollständige Zwischensumme"
+        table[header] = [_comparison_position(item, work.variants[key]) for item in result.positions]
+        table[header] += [f"**{value}**" for value in (_chf(result.net), _chf(result.vat), _chf(result.gross), status)]
+    return table
 
 
-APP_SHELL = """
+# Farben und Rundungen stehen in .streamlit/config.toml. Hier steht nur, was Streamlit dort nicht anbietet.
+APP_STYLE = """
 <style>
   [data-testid="stApp"] {
-    --app-header-height: 4.35rem;
-    --app-ink: #243124;
-    --app-green: #607653;
-    --app-mint: #a5d1a6;
-    --app-cream: #fdf7d7;
-    --app-sand: #f5e0ad;
-    --app-rule: #dad8b6;
-    --app-sidebar: #faf0d2;
+    --bar-height: 3.5rem;
+    --nav-width: 15rem;
+    --ink: #262a1e;
+    --olive: #6b7445;
+    --olive-dark: #545c35;
+    --bar: #f2f4ea;
+    --hover: #e7ebd9;
+    --active: #dce2c8;
+    --rule: #d3d9c1;
   }
-  .app-header {
-    box-sizing: border-box;
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 1000000;
-    height: var(--app-header-height);
-    padding-inline: clamp(1rem, 2.8vw, 2.5rem);
-    display: grid;
-    align-content: center;
-    gap: .15rem;
-    background: var(--app-cream);
-    color: var(--app-ink);
-    border-bottom: 1px solid var(--app-rule);
+
+  /* Kopfzeile: Streamlit-Leiste (Deploy, Menü) und eigene Angaben in einer Zeile */
+  [data-testid="stHeader"] {
+    position: fixed; inset: 0 0 auto 0; width: 100%;
+    height: var(--bar-height); min-height: var(--bar-height);
+    background: var(--bar); border-bottom: 1px solid var(--rule);
   }
-  .app-header strong { font-size: 1.13rem; line-height: 1.25; }
-  .app-header small {
-    font-size: .78rem; color: #475640; line-height: 1.25;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  .st-key-app-header {
+    position: fixed; top: 0; left: 0; right: 9rem; width: auto; z-index: 999991;
+    height: var(--bar-height); padding-inline: 1.25rem 0; flex-wrap: nowrap;
   }
-  [data-testid="stApp"] [data-testid="stHeader"] { top: var(--app-header-height); }
-  [data-testid="stApp"] [data-testid="stSidebar"] {
-    top: var(--app-header-height);
-    height: calc(100% - var(--app-header-height));
-    background: var(--app-sidebar);
-    border-inline-end: 1px solid var(--app-rule);
+  .st-key-app-header p { white-space: nowrap; }
+  .st-key-app-brand p { font-weight: 700; color: var(--olive-dark); }
+  .st-key-app-project { min-width: 0; flex-wrap: nowrap; }
+  .st-key-app-project [data-testid="stMarkdownContainer"] p { overflow: hidden; text-overflow: ellipsis; }
+
+  /* Linker Balken: feste Breite, immer offen */
+  [data-testid="stSidebar"] {
+    position: relative; top: var(--bar-height); height: calc(100% - var(--bar-height));
+    width: var(--nav-width) !important; min-width: var(--nav-width) !important; max-width: var(--nav-width) !important;
+    margin-left: 0 !important; transform: none !important; visibility: visible !important;
+    border-right: 1px solid var(--rule);
   }
-  [data-testid="stSidebarUserContent"] { padding-inline: .625rem; }
-  [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] { visibility: visible; }
-  [data-testid="stSidebarCollapseButton"] button { color: var(--app-ink); }
-  [data-testid="stApp"] .stMainBlockContainer {
-    padding: calc(var(--app-header-height) + 3.15rem) clamp(1rem, 5.5vw, 5rem) 4rem;
-    max-width: 96rem;
+  [data-testid="stSidebarHeader"], [data-testid="stSidebarCollapseButton"],
+  [data-testid="stExpandSidebarButton"], [data-testid="stSidebarResizeHandle"],
+  div:has(> [data-testid="stSidebarResizeHandle"]) { display: none !important; }
+  [data-testid="stSidebarContent"] { height: 100%; }
+  [data-testid="stSidebarUserContent"] { padding: 1rem 0; }
+
+  /* Seiteninhalt */
+  [data-testid="stMainBlockContainer"] { padding: calc(var(--bar-height) + 1.75rem) 2.5rem 3rem; max-width: 100rem; }
+  .st-key-page-title { border-bottom: 2px solid var(--olive); padding-bottom: .5rem; min-height: 3.1rem; }
+  .st-key-page-title h1 { padding: 0; }
+  [data-testid="stMain"] h2, [data-testid="stMain"] h3 { color: var(--olive-dark); }
+
+  /* Auswahlzeilen: Balken links und farbige Fläche */
+  .st-key-sidebar-nav button, .st-key-project-list button, .st-key-cost-lines [class*="st-key-position-"] button {
+    justify-content: flex-start; text-align: left; color: var(--ink);
+    background: transparent; border: 0; border-left: 3px solid transparent;
+    min-height: 2.1rem; padding: .3rem .65rem;
   }
-  .stMainBlockContainer h1 { font-size: clamp(1.85rem, 3vw, 2.35rem); }
-  [data-testid="stSidebar"] .st-key-sidebar-nav { gap: .25rem; }
-  .st-key-sidebar-nav button, .st-key-cost-lines [class*="st-key-position-"] button {
-    justify-content: flex-start;
-    text-align: left;
-    white-space: normal;
-    background: transparent;
-    color: var(--app-ink);
-    border: 0;
-    border-inline-start: .18rem solid transparent;
-    border-radius: .36rem;
+  .st-key-sidebar-nav button > div, .st-key-project-list button > div,
+  .st-key-cost-lines [class*="st-key-position-"] button > div { justify-content: flex-start; }
+  .st-key-sidebar-nav button:disabled { opacity: .5; }
+  .st-key-sidebar-nav button[kind="tertiary"]:not(:disabled):hover, .st-key-project-list button[kind="tertiary"]:hover,
+  .st-key-cost-lines [class*="st-key-position-"] button[kind="tertiary"]:hover { background: var(--hover); color: var(--ink); }
+  .st-key-sidebar-nav button[kind="primary"], .st-key-project-list button[kind="primary"],
+  .st-key-cost-lines [class*="st-key-position-"] button[kind="primary"] {
+    background: var(--active); color: var(--ink); border-left-color: var(--olive); font-weight: 650;
   }
-  .st-key-sidebar-nav button > div, .st-key-cost-lines [class*="st-key-position-"] button > div {
-    justify-content: flex-start;
-  }
-  .st-key-sidebar-nav button {
-    padding: .34rem .65rem;
-    min-height: 2rem;
-    font-weight: 450;
-  }
-  .st-key-sidebar-nav button p { font-size: .88rem; }
-  .st-key-sidebar-nav button:disabled {
-    color: #5f664f;
-    opacity: .68;
-  }
-  .st-key-sidebar-nav button:not(:disabled):hover,
-  .st-key-cost-lines [class*="st-key-position-"] button:hover {
-    background: #e8edcd;
-    color: var(--app-ink);
-  }
-  .st-key-sidebar-nav button[kind="primary"],
-  .st-key-sidebar-nav button[kind="primary"]:hover,
-  .st-key-cost-lines [class*="st-key-position-"] button[kind="primary"],
-  .st-key-cost-lines [class*="st-key-position-"] button[kind="primary"]:hover {
-    background: var(--app-mint);
-    color: var(--app-ink);
-    border-inline-start-color: var(--app-green);
-    font-weight: 650;
-  }
-  .st-key-sidebar-nav button:focus-visible,
-  .st-key-cost-lines [class*="st-key-position-"] button:focus-visible {
-    outline: 2px solid var(--app-green);
-    outline-offset: 2px;
-  }
-  .project-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1.5rem;
-    background: var(--app-cream); color: var(--app-ink); padding: .35rem 0 .7rem;
-    border-bottom: 2px solid var(--app-sand);
-  }
-  .project-bar small { display: block; margin-top: .12rem; color: #475640; }
-  .project-bar strong { font-size: .96rem; }
-  .stElementContainer:has(.project-bar) {
-    position: sticky;
-    top: calc(var(--app-header-height) + 3.75rem);
-    z-index: 3;
-  }
+
+  /* Projektliste */
+  .st-key-project-list { max-width: 44rem; }
+  .st-key-project-list button { border: 1px solid var(--rule); border-left: 3px solid var(--rule); min-height: 2.6rem; }
+  .st-key-project-list button:hover { border-color: var(--olive); }
+  .st-key-project-list button > div, .st-key-project-list button > div > span,
+  .st-key-project-list button [data-testid="stMarkdownContainer"] { width: 100%; }
+  .st-key-project-list button p { display: flex; align-items: baseline; gap: .75rem; width: 100%; }
+  .st-key-project-list button p strong { min-width: 6rem; }
+  .st-key-project-list button p > span:last-child { margin-left: auto; }
+
+  /* Kostenseite */
+  .st-key-variant-actions { border-bottom: 1px solid var(--rule); }
   .st-key-variant-actions [data-testid="stButton"] button {
-    border: 0; border-bottom: 2px solid transparent; border-radius: .25rem .25rem 0 0;
+    border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--ink); padding-inline: .75rem;
   }
-  .st-key-variant-actions [data-testid="stButton"] button[kind="primary"] {
-    background: var(--app-mint); color: var(--app-ink); border-bottom-color: var(--app-green);
-  }
-  .st-key-cost-lines [class*="st-key-cost-item-"] {
-    padding-block: .3rem .45rem;
-    border-bottom: 1px solid var(--app-rule);
-  }
-  .st-key-cost-lines [class*="st-key-position-"] button {
-    min-height: 2rem; padding: .28rem .4rem;
-  }
-  @media (max-width: 620px) {
-    [data-testid="stApp"] .stMainBlockContainer {
-      padding-top: calc(var(--app-header-height) + 3rem);
-    }
-    .stElementContainer:has(.project-bar) { position: static; }
-  }
+  .st-key-variant-actions [data-testid="stButton"] button[kind="primary"] { border-bottom-color: var(--olive); font-weight: 650; }
+  .st-key-cost-lines [class*="st-key-cost-item-"] { padding-block: .3rem .45rem; border-bottom: 1px solid var(--rule); }
+  .st-key-cost-lines [data-testid="stHorizontalBlock"] { overflow: visible; }
+  .st-key-cost-lines [data-testid="stCaptionContainer"] { padding-left: calc(.65rem + 3px); }
 </style>
-<header class="app-header" role="banner">
-  <strong>IFC-Baukostenrechner</strong>
-  <small>IFC-Datei einlesen, Bauteile auswerten und Baukosten berechnen</small>
-</header>
 """
 
 
@@ -261,18 +204,16 @@ def _save(projects: ProjectStore, work: Project, revision: int, *, step: int | N
 
 
 def _open(project_id: str):
-    st.query_params["projekt"] = project_id
+    st.query_params.from_dict({"projekt": project_id})
     st.rerun()
 
 
-def _show_projects():
-    if "projekt" in st.query_params:
-        del st.query_params["projekt"]
+def _close_project():
+    st.query_params.clear()
     st.rerun()
 
 
-def _navigation(projects: ProjectStore, work: Project | None, revision: int):
-    open_step = work.step if work else 0
+def _navigation(projects: ProjectStore, work: Project | None, revision: int, open_step: int):
     last_step = 0
     if work is not None:
         last_step = 1
@@ -286,14 +227,37 @@ def _navigation(projects: ProjectStore, work: Project | None, revision: int):
                 disabled=step > last_step, type="primary" if active else "tertiary",
             ) and not active:
                 if step == 0:
-                    _show_projects()
+                    # Das Projekt bleibt offen, damit ein Klick im Balken direkt zurückführt.
+                    st.query_params["seite"] = "projekte"
+                    st.rerun()
                 elif work is not None:
+                    st.query_params.pop("seite", None)
+                    if step == work.step:
+                        st.rerun()
                     _save(projects, work, revision, step=step)
+
+
+def _header(projects: ProjectStore, work: Project | None, revision: int):
+    with st.container(key="app-header", horizontal=True, vertical_alignment="center", gap="small"):
+        with st.container(key="app-brand", width=244):
+            st.markdown("IFC-Baukostenrechner")
+        with st.container(key="app-project", horizontal=True, vertical_alignment="center", gap="small"):
+            if work is not None:
+                st.markdown(f"**{_plain(work.number)}** · {_plain(work.name)}", width="content")
+                st.markdown(f":gray[MwSt. {_percent(work.vat_rate)}]", width="content")
+                _project_fields(projects, work, revision)
+        _app_settings(projects)
+
+
+def _page_title(title: str):
+    row = st.container(key="page-title", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center")
+    row.title(title, anchor=False, width="content")
+    return row
 
 
 def _project_fields(projects: ProjectStore, work: Project, revision: int):
     with st.popover("Projektdaten", icon=":material/edit:", type="tertiary"):
-        with st.form(f"project-data-{work.id}"):
+        with st.form(f"project-data-{work.id}", border=False):
             number = st.text_input("Projektnummer", value=work.number)
             name = st.text_input("Projektname", value=work.name)
             vat = st.text_input("MwSt. in Prozent", value=format(work.vat_rate, "f"))
@@ -309,10 +273,9 @@ def _project_fields(projects: ProjectStore, work: Project, revision: int):
                     _save(projects, work, revision)
 
 
-def _project_list(projects: ProjectStore):
-    st.title("Projekte", anchor=False)
+def _app_settings(projects: ProjectStore):
     with st.popover("App-Einstellungen", icon=":material/settings:", type="tertiary"):
-        with st.form("app-settings"):
+        with st.form("app-settings", border=False):
             value = st.text_input("Standard-MwSt. für neue Projekte in Prozent", value=format(projects.default_vat(), "f"))
             if st.form_submit_button("Standard speichern", type="primary"):
                 try:
@@ -321,44 +284,39 @@ def _project_list(projects: ProjectStore):
                     st.error(str(error))
                 else:
                     st.success("Standard gespeichert.")
-    with st.popover("Neues Projekt", icon=":material/add:"):
-        with st.form("new-project"):
-            number = st.text_input("Projektnummer")
-            name = st.text_input("Projektname")
-            if st.form_submit_button("Projekt erstellen", type="primary"):
-                if not (number.strip() and name.strip()):
-                    st.error("Gebt eine Projektnummer und einen Projektnamen ein.")
-                else:
-                    project, _ = projects.create(number.strip(), name.strip())
-                    _open(project.id)
+
+
+def _project_list(projects: ProjectStore, open_id: str | None):
+    with _page_title("Projekte"):
+        with st.popover("Neues Projekt", icon=":material/add:", type="primary"):
+            with st.form("new-project", border=False):
+                number = st.text_input("Projektnummer")
+                name = st.text_input("Projektname")
+                if st.form_submit_button("Projekt erstellen", type="primary"):
+                    if not (number.strip() and name.strip()):
+                        st.error("Gebt eine Projektnummer und einen Projektnamen ein.")
+                    else:
+                        project, _ = projects.create(number.strip(), name.strip())
+                        _open(project.id)
     saved = projects.list()
     if not saved:
         st.caption("Auf diesem Rechner sind noch keine Projekte gespeichert.")
-    for project in saved:
-        left, right = st.columns((5, 1), vertical_alignment="center")
-        left.markdown(f"**{escape(project['number'])} · {escape(project['name'])}**")
-        left.caption(f"{STEPS[project['step']]} · MwSt. {project['vat_rate']} %")
-        if right.button("Öffnen", key=f"open-{project['id']}"):
-            _open(project["id"])
-        st.divider()
+    with st.container(key="project-list", gap="xsmall"):
+        for project in saved:
+            label = f"**{_plain(project['number'])}** {_plain(project['name'])} :gray[{STEPS[project['step']]}]"
+            if st.button(label, key=f"open-{project['id']}", width="stretch",
+                         type="primary" if project["id"] == open_id else "tertiary"):
+                _open(project["id"])
 
 
-def _project_bar(work: Project, quantities: ModelQuantities | None):
+def _cost_summary(work: Project, quantities: ModelQuantities):
     variant = work.active_variant
     assigned = sum(selection.entry is not None for selection in variant.selections.values()) + (variant.land is not None)
-    total = "IFC-Modell fehlt"
-    if quantities is not None:
-        result = _costs_for_variant(variant, quantities, work.vat_rate)
-        status = "inkl. MwSt." if result.status == Status.COMPLETE else "Zwischensumme inkl. MwSt."
-        total = f"{_chf(result.gross)} · {status}"
-    st.html(f"""
-      <div class="project-bar" role="group" aria-label="Projektstand">
-        <div><strong>{escape(work.number)} · {escape(work.name)}</strong>
-        <small>MwSt. {work.vat_rate.normalize():f} %</small></div>
-        <div><strong>{escape(variant.name)}</strong><small>{assigned} von {len(Position)} Positionen definiert</small></div>
-        <div><strong>{escape(total)}</strong></div>
-      </div>
-    """)
+    result = _costs_for_variant(variant, quantities, work.vat_rate)
+    status = "inkl. MwSt." if result.status == Status.COMPLETE else "Zwischensumme inkl. MwSt."
+    with st.container(key="cost-summary", horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
+        st.markdown(f"**{_plain(variant.name)}** · {assigned} von {len(Position)} Positionen definiert", width="content")
+        st.markdown(f":gray[{status}] **{_chf(result.gross)}**", width="content")
 
 
 def _variant_actions(projects: ProjectStore, work: Project, revision: int):
@@ -371,7 +329,7 @@ def _variant_actions(projects: ProjectStore, work: Project, revision: int):
                     work.active_variant_id = variant_id
                     _save(projects, work, revision)
         with st.popover("＋", help="Neue Variante erstellen", type="tertiary"):
-            with st.form(f"variant-add-{work.id}"):
+            with st.form(f"variant-add-{work.id}", border=False):
                 name = st.text_input("Variantenname")
                 source = st.selectbox("Werte übernehmen von", ["", *labels],
                                       format_func=lambda value: labels[value] if value else "Leere Variante")
@@ -410,16 +368,18 @@ def _catalog_editor(catalogs: CatalogStore, catalog: Catalog):
     if catalog.is_standard:
         return
     entries = {entry.entry_id: entry for entry in catalog.entries}
-    with st.expander(f"«{catalog.title}» bearbeiten"):
+    left, right = st.columns(2, gap="large")
+    with left:
+        st.subheader("Eintrag bearbeiten", anchor=False)
         if entries:
             selected = st.selectbox(
-                "Eintrag bearbeiten", entries, index=None,
+                "Eintrag", entries, index=None,
                 format_func=lambda key: f"{entries[key].position.value} · {entries[key].material}",
                 key=f"catalog-entry-{catalog.catalog_id}",
             )
             if selected:
                 entry = entries[selected]
-                with st.form(f"edit-entry-{catalog.catalog_id}-{selected}"):
+                with st.form(f"edit-entry-{catalog.catalog_id}-{selected}", border=False):
                     material = st.text_input("Material oder System", value=entry.material)
                     price = st.text_input("Netto-Einheitspreis in CHF", value=format(entry.net_price, "f"))
                     note = st.text_input("Bemerkung", value=entry.note or "")
@@ -430,7 +390,10 @@ def _catalog_editor(catalogs: CatalogStore, catalog: Catalog):
                             st.error(str(error))
                         else:
                             st.rerun()
-        st.markdown("**Eintrag hinzufügen**")
+        else:
+            st.caption("Dieser Katalog hat noch keine Einträge.")
+    with right:
+        st.subheader("Eintrag hinzufügen", anchor=False)
         position = st.selectbox("Kostenposition", list(POSITION_UNITS), key=f"new-entry-position-{catalog.catalog_id}")
         available = {}
         used = {entry.material_id for entry in entries.values() if entry.position == position}
@@ -442,7 +405,7 @@ def _catalog_editor(catalogs: CatalogStore, catalog: Catalog):
                              format_func=lambda key: f"{available[key].material} · {key[:12]}" if key else "Neues Material erfassen",
                              key=f"reuse-{catalog.catalog_id}-{position.name}")
         existing = available.get(reuse)
-        with st.form(f"add-entry-{catalog.catalog_id}-{position.name}-{reuse}", clear_on_submit=True):
+        with st.form(f"add-entry-{catalog.catalog_id}-{position.name}-{reuse}", clear_on_submit=True, border=False):
             material = st.text_input("Material oder System", value=existing.material if existing else "")
             price = st.text_input(f"Netto-Einheitspreis in CHF pro {POSITION_UNITS[position]}", value=format(existing.net_price, "f") if existing else "")
             note = st.text_input("Bemerkung", value=existing.note or "" if existing else "")
@@ -464,10 +427,11 @@ def _catalog_step(projects: ProjectStore, catalogs: CatalogStore, work: Project,
     created = st.session_state.pop(f"created-catalog-{work.id}", None)
     if created or key not in st.session_state:
         st.session_state[key] = created or work.catalog_id
-    target_id = st.selectbox("Katalog für alle Varianten", options,
-                             format_func=lambda value: labels[value] if value else "Katalog auswählen", key=key)
-    with st.popover("Neuen Katalog erstellen", icon=":material/add:"):
-        with st.form(f"new-catalog-{work.id}"):
+    row = st.container(horizontal=True, vertical_alignment="bottom")
+    target_id = row.selectbox("Katalog für alle Varianten", options, width=420,
+                              format_func=lambda value: labels[value] if value else "Katalog auswählen", key=key)
+    with row.popover("Neuen Katalog erstellen", icon=":material/add:"):
+        with st.form(f"new-catalog-{work.id}", border=False):
             title = st.text_input("Katalogname")
             copy_id = st.selectbox("Vorlage", options, format_func=lambda value: labels[value] if value else "Leerer Katalog")
             if st.form_submit_button("Katalog erstellen", type="primary"):
@@ -500,16 +464,15 @@ def _catalog_step(projects: ProjectStore, catalogs: CatalogStore, work: Project,
         if target.missing_positions:
             st.caption("Katalogeinträge fehlen für " + ", ".join(position.value for position in target.missing_positions) + ".")
         _catalog_editor(catalogs, target)
-    if work.catalog_id and st.button("Weiter zum IFC-Modell", icon=":material/arrow_forward:"):
-        _save(projects, work, revision, step=2)
 
 
 def _ifc_step(projects: ProjectStore, work: Project, revision: int):
+    imported = st.session_state.pop(f"imported-ifc-{work.id}", None)
+    if imported:
+        st.success(f"«{_plain(imported)}» wurde importiert.", icon=":material/check_circle:")
     if work.ifc_digest:
-        st.write(f"**Gespeichertes Modell** · {work.ifc_name}")
+        st.write(f"**Gespeichertes Modell** · {_plain(work.ifc_name)}")
         st.caption(f"IFC-Projekt-GUID {work.ifc_guid or 'offen'}")
-        if st.button("Weiter zu Positionen und Kosten", type="primary", icon=":material/arrow_forward:"):
-            _save(projects, work, revision, step=3)
     file = st.file_uploader("IFC-Datei", type="ifc", key=f"ifc-upload-{work.id}-{work.ifc_digest}")
     if file is not None and st.button("IFC ersetzen" if work.ifc_digest else "IFC importieren", type="primary"):
         try:
@@ -521,14 +484,15 @@ def _ifc_step(projects: ProjectStore, work: Project, revision: int):
             st.error(str(error))
             return
         work.ifc_digest, work.ifc_name, work.ifc_guid = digest, file.name, viewer.model.project_guid
-        _save(projects, work, revision, step=3)
+        st.session_state[f"imported-ifc-{work.id}"] = file.name
+        _save(projects, work, revision)
 
 
 def _price_editor(projects: ProjectStore, work: Project, revision: int, catalog: Catalog, position: Position):
     variant = work.active_variant
     key = f"{work.id}-{work.active_variant_id}-{position.name}-{revision}"
     if position == Position.LAND:
-        with st.form(f"land-{key}"):
+        with st.form(f"land-{key}", border=False):
             value = st.text_input("Grundstücksbetrag in CHF", value=format(variant.land, "f") if variant.land is not None else "")
             if st.form_submit_button("Betrag speichern"):
                 try:
@@ -564,7 +528,7 @@ def _price_editor(projects: ProjectStore, work: Project, revision: int, catalog:
         _save(projects, work, revision)
     if current.entry:
         with st.popover("Sonderpreis" + (" aktiv" if current.special_active else "")):
-            with st.form(f"special-{key}"):
+            with st.form(f"special-{key}", border=False):
                 active = st.checkbox("Sonderpreis verwenden", value=current.special_active)
                 default = format(current.special_price, "f") if current.special_price is not None else ""
                 value = st.text_input(f"Netto-Sonderpreis in CHF pro {current.entry.unit}", value=default)
@@ -580,8 +544,7 @@ def _price_editor(projects: ProjectStore, work: Project, revision: int, catalog:
 
 def _cost_step(projects, work, revision, catalog, viewer, quantities):
     _variant_actions(projects, work, revision)
-    if st.button("Variantenvergleich anzeigen", icon=":material/compare_arrows:", type="tertiary"):
-        _save(projects, work, revision, step=4)
+    _cost_summary(work, quantities)
     left, right = st.columns((1.45, 1), gap="large")
     with right:
         st.subheader("Kalkulation")
@@ -618,14 +581,12 @@ def _cost_step(projects, work, revision, catalog, viewer, quantities):
         show_viewer(work.ifc_name, work.ifc_digest, viewer, None if work.position == Position.LAND else work.position)
 
 
-def _comparison_step(projects: ProjectStore, work: Project, revision: int, quantities: ModelQuantities):
-    if st.button("Vergleich schliessen", icon=":material/close:", type="tertiary"):
-        _save(projects, work, revision, step=3)
+def _comparison_step(work: Project, quantities: ModelQuantities):
     labels = _variant_labels(work)
     selected = st.multiselect("Angezeigte Varianten", list(labels), default=list(labels), format_func=labels.__getitem__,
                               key=f"compare-{work.id}")
     if selected:
-        st.html(_comparison_html(work, quantities, selected))
+        st.table(_comparison_table(work, quantities, selected), border="horizontal", hide_index=True)
 
 
 def _export_step(work: Project, quantities: ModelQuantities):
@@ -661,36 +622,32 @@ def _load_model(projects: ProjectStore, work: Project):
 
 
 def run():
-    st.set_page_config(page_title="IFC-Baukostenrechner", layout="wide")
-    st.html(APP_SHELL)
+    st.set_page_config(page_title="IFC-Baukostenrechner", layout="wide", initial_sidebar_state="expanded")
+    st.html(APP_STYLE)
     projects = ProjectStore(PROJECT_DIR / ".ifc-projekte")
     catalogs = CatalogStore(PROJECT_DIR / "Materials.db")
     try:
         catalogs.ensure_standard(PROJECT_DIR / "Standardpreiskatalog.xlsx")
         project_id = st.query_params.get("projekt")
-        if not project_id:
-            _navigation(projects, None, 0)
-            _project_list(projects)
+        work, revision, catalog = None, 0, None
+        if project_id:
+            data, revision = projects.load(project_id)
+            catalog = catalogs.get_catalog(data["catalog_id"]) if data["catalog_id"] else None
+            work = Project.from_data(data, catalog)
+        show_list = work is None or st.query_params.get("seite") == "projekte"
+        _header(projects, work, revision)
+        _navigation(projects, work, revision, 0 if show_list else work.step)
+        if show_list:
+            _project_list(projects, project_id)
             return
-        data, revision = projects.load(project_id)
-        catalog = catalogs.get_catalog(data["catalog_id"]) if data["catalog_id"] else None
-        work = Project.from_data(data, catalog)
-        _navigation(projects, work, revision)
+        _page_title(STEPS[work.step])
         viewer = quantities = None
-        if work.ifc_digest:
+        if work.ifc_digest and work.step >= 3:
             try:
                 viewer, quantities = _load_model(projects, work)
             except (IfcImportError, OSError) as error:
-                st.error(f"Das gespeicherte IFC-Modell kann nicht geöffnet werden. {error}")
-                if work.step >= 3:
-                    if st.button("Zum IFC-Import"):
-                        _save(projects, work, revision, step=2)
-                    return
-        with st.container(horizontal=True, horizontal_alignment="distribute", vertical_alignment="center"):
-            st.title(STEPS[work.step], anchor=False, width="content")
-            if work.step != 4:
-                _project_fields(projects, work, revision)
-        _project_bar(work, quantities)
+                st.error(f"Das gespeicherte IFC-Modell kann nicht geöffnet werden. Importiert es unter «IFC-Modell» erneut. {error}")
+                return
         if work.step == 1:
             _catalog_step(projects, catalogs, work, revision)
         elif work.step == 2:
@@ -698,10 +655,10 @@ def run():
         elif work.step == 3:
             _cost_step(projects, work, revision, catalog, viewer, quantities)
         elif work.step == 4:
-            _comparison_step(projects, work, revision, quantities)
+            _comparison_step(work, quantities)
         else:
             _export_step(work, quantities)
     except (CatalogError, ProjectConflict, OSError, sqlite3.Error) as error:
         st.error(str(error))
         if st.button("Zur Projektübersicht"):
-            _show_projects()
+            _close_project()

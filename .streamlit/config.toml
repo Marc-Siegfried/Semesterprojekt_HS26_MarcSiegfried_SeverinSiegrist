@@ -4,12 +4,16 @@ runOnSave = true
 
 [theme]
 base = "light"
-primaryColor = "#607653"
-backgroundColor = "#FDF7D7"
-secondaryBackgroundColor = "#F5E0AD"
-textColor = "#243124"
-borderColor = "#86936D"
+primaryColor = "#6B7445"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F4EA"
+textColor = "#262A1E"
+borderColor = "#D3D9C1"
+baseRadius = "0.25rem"
+buttonRadius = "0.25rem"
+showWidgetBorder = true
+headingFontSizes = ["1.75rem", "1.35rem", "1.1rem"]
 
 [theme.sidebar]
-backgroundColor = "#F5E0AD"
-secondaryBackgroundColor = "#FDF7D7"
+backgroundColor = "#F2F4EA"
+secondaryBackgroundColor = "#FFFFFF"

@@ -1,20 +1,20 @@
-.viewer { color: var(--st-text-color, #243124); }
+.viewer { color: var(--st-text-color, #262a1e); }
 .viewer [hidden] { display: none !important; }
 .controls { display: flex; flex-wrap: wrap; align-items: start; gap: .45rem .7rem; margin-bottom: .55rem; font-size: .88rem; }
 .controls label, .controls summary { display: flex; align-items: center; gap: .35rem; }
 .controls details { position: relative; }
 .controls summary, .viewer button, .viewer select {
-  border: 1px solid #86936d; border-radius: .4rem; background: #fdf7d7; color: #243124;
+  border: 1px solid #d3d9c1; border-radius: .25rem; background: #fff; color: #262a1e;
   font: inherit; padding: .28rem .5rem; cursor: pointer;
 }
 .controls summary::after { content: " ▾"; }
 .storeys, .types {
   position: absolute; inset-inline-start: 0; z-index: 2; min-width: max-content; max-width: 14rem;
-  max-height: 15rem; overflow: auto; background: #fdf7d7; border: 1px solid #86936d;
-  border-radius: .4rem; padding: .5rem;
+  max-height: 15rem; overflow: auto; background: #fff; border: 1px solid #d3d9c1;
+  border-radius: .25rem; padding: .5rem;
 }
-.controls input { accent-color: #607653; }
-.viewport { height: clamp(325px, 52vh, 600px); border: 1px solid #86936d; border-radius: .5rem; overflow: hidden; background: #fdf7d7; }
+.controls input { accent-color: #6b7445; }
+.viewport { height: clamp(325px, 52vh, 600px); overflow: hidden; background: #f7f8f3; }
 .viewport canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .viewport canvas:active { cursor: grabbing; }
 .viewer-status, .position-highlight { font-size: .84rem; margin: .45rem 0; }
@@ -24,7 +24,7 @@
 .part-details { margin-top: .65rem; overflow-wrap: anywhere; }
 .part-details p { margin: .3rem 0; }
 .parts-list table { border-collapse: collapse; width: 100%; font-size: .87rem; }
-.parts-list th, .parts-list td { padding: .4rem .35rem; text-align: left; border-bottom: 1px solid #86936d; }
-.parts-list th { position: sticky; top: 0; background: #f5e0ad; color: #243124; }
-.parts-list tr[data-selected] { background: #a5d1a6; color: #243124; }
+.parts-list th, .parts-list td { padding: .4rem .35rem; text-align: left; border-bottom: 1px solid #d3d9c1; }
+.parts-list th { position: sticky; top: 0; background: #f2f4ea; color: #262a1e; }
+.parts-list tr[data-selected] { background: #dce2c8; color: #262a1e; }
 .parts-list button { border: 0; background: transparent; color: inherit; padding: 0; text-decoration: underline; }
