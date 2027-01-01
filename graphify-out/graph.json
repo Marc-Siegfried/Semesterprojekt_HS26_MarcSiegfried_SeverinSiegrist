@@ -56,17 +56,30 @@
       "source_location": "L185"
     },
     {
-      "id": "ifc_reader_ifcimporterror",
-      "label": "IfcImportError",
+      "id": "catalog_selection",
+      "label": "Selection",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
-      "norm_label": "ifcimporterror",
-      "source_file": "Ifc_reader.py",
-      "source_location": "L15"
+      "norm_label": "selection",
+      "source_file": "Catalog.py",
+      "source_location": "L103"
+    },
+    {
+      "id": "catalog_switchdecision",
+      "label": "SwitchDecision",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "switchdecision",
+      "source_file": "Catalog.py",
+      "source_location": "L35"
     },
     {
       "id": "projects_project",
@@ -75,7 +88,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "project",
       "source_file": "Projects.py",
@@ -88,7 +101,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "projectconflict",
       "source_file": "Projects.py",
@@ -101,11 +114,50 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "projectstore",
       "source_file": "Projects.py",
       "source_location": "L96"
+    },
+    {
+      "id": "projects_variant",
+      "label": "Variant",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "variant",
+      "source_file": "Projects.py",
+      "source_location": "L18"
+    },
+    {
+      "id": "cost_calculator_modelquantities",
+      "label": "ModelQuantities",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "modelquantities",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L44"
+    },
+    {
+      "id": "cost_calculator_positioncost",
+      "label": "PositionCost",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "positioncost",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L64"
     },
     {
       "id": "cost_calculator_status",
@@ -114,7 +166,7 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "status",
       "source_file": "Cost_calculator.py",
@@ -127,24 +179,11 @@
       "_callable_class": true,
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "exportvariant",
       "source_file": "Export.py",
-      "source_location": "L37"
-    },
-    {
-      "id": "cost_calculator_modelquantities",
-      "label": "ModelQuantities",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "Model_view.py",
-      "file_type": "code",
-      "norm_label": "modelquantities",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L44"
+      "source_location": "L39"
     },
     {
       "id": "cost_calculator_quantity",
@@ -199,6 +238,19 @@
       "source_location": "L32"
     },
     {
+      "id": "ifc_reader_ifcimporterror",
+      "label": "IfcImportError",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "Model_view.py",
+      "file_type": "code",
+      "norm_label": "ifcimporterror",
+      "source_file": "Ifc_reader.py",
+      "source_location": "L15"
+    },
+    {
       "id": "ifc_reader_ifcmodel",
       "label": "IfcModel",
       "_callable": true,
@@ -225,19 +277,6 @@
       "source_location": "L28"
     },
     {
-      "id": "catalog_selection",
-      "label": "Selection",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "Catalog.py",
-      "file_type": "code",
-      "norm_label": "selection",
-      "source_file": "Catalog.py",
-      "source_location": "L103"
-    },
-    {
       "id": "catalog_specialpricedecisionrequired",
       "label": "SpecialPriceDecisionRequired",
       "_callable": true,
@@ -251,17 +290,17 @@
       "source_location": "L31"
     },
     {
-      "id": "catalog_switchdecision",
-      "label": "SwitchDecision",
+      "id": "cost_calculator_costresult",
+      "label": "CostResult",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": "switchdecision",
-      "source_file": "Catalog.py",
-      "source_location": "L35"
+      "norm_label": "costresult",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L75"
     },
     {
       "id": "cost_calculator_position",
@@ -277,52 +316,13 @@
       "source_location": "L14"
     },
     {
-      "id": "projects_variant",
-      "label": "Variant",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 17,
-      "community_name": "Catalog.py",
-      "file_type": "code",
-      "norm_label": "variant",
-      "source_file": "Projects.py",
-      "source_location": "L18"
-    },
-    {
-      "id": "cost_calculator_costresult",
-      "label": "CostResult",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "costresult",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L75"
-    },
-    {
-      "id": "cost_calculator_positioncost",
-      "label": "PositionCost",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "positioncost",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L64"
-    },
-    {
       "id": "cost_calculator_priceselection",
       "label": "PriceSelection",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
+      "community": 17,
+      "community_name": "Catalog.py",
       "file_type": "code",
       "norm_label": "priceselection",
       "source_file": "Cost_calculator.py",
@@ -339,6 +339,18 @@
       "norm_label": ".is_standard()",
       "source_file": "Catalog.py",
       "source_location": "L93"
+    },
+    {
+      "id": "catalog_catalog_missing_positions",
+      "label": ".missing_positions()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "CatalogStore",
+      "file_type": "code",
+      "norm_label": ".missing_positions()",
+      "source_file": "Catalog.py",
+      "source_location": "L97"
     },
     {
       "id": "catalog_catalogentry_post_init",
@@ -521,6 +533,18 @@
       "source_location": "L300"
     },
     {
+      "id": "catalog_price",
+      "label": "_price()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "CatalogStore",
+      "file_type": "code",
+      "norm_label": "_price()",
+      "source_file": "Catalog.py",
+      "source_location": "L47"
+    },
+    {
       "id": "catalog_read_standard_excel",
       "label": "read_standard_excel()",
       "_callable": true,
@@ -545,6 +569,18 @@
       "source_location": "L41"
     },
     {
+      "id": "catalog_selection_post_init",
+      "label": ".__post_init__()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "CatalogStore",
+      "file_type": "code",
+      "norm_label": ".__post_init__()",
+      "source_file": "Catalog.py",
+      "source_location": "L110"
+    },
+    {
       "id": "ui_catalog_editor",
       "label": "_catalog_editor()",
       "_callable": true,
@@ -554,7 +590,31 @@
       "file_type": "code",
       "norm_label": "_catalog_editor()",
       "source_file": "Ui.py",
-      "source_location": "L392"
+      "source_location": "L394"
+    },
+    {
+      "id": "catalog_switch_selection",
+      "label": "switch_selection()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "switch_selection()",
+      "source_file": "Catalog.py",
+      "source_location": "L122"
+    },
+    {
+      "id": "projects_project_active_variant",
+      "label": ".active_variant()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": ".active_variant()",
+      "source_file": "Projects.py",
+      "source_location": "L40"
     },
     {
       "id": "projects_project_data",
@@ -562,11 +622,23 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".data()",
       "source_file": "Projects.py",
       "source_location": "L43"
+    },
+    {
+      "id": "projects_project_from_data",
+      "label": ".from_data()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": ".from_data()",
+      "source_file": "Projects.py",
+      "source_location": "L68"
     },
     {
       "id": "projects_projectstore_connect",
@@ -574,7 +646,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "._connect()",
       "source_file": "Projects.py",
@@ -586,7 +658,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".create()",
       "source_file": "Projects.py",
@@ -598,7 +670,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".default_vat()",
       "source_file": "Projects.py",
@@ -610,7 +682,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".__init__()",
       "source_file": "Projects.py",
@@ -622,7 +694,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".list()",
       "source_file": "Projects.py",
@@ -634,7 +706,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".load()",
       "source_file": "Projects.py",
@@ -646,7 +718,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".read_ifc()",
       "source_file": "Projects.py",
@@ -658,7 +730,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".save()",
       "source_file": "Projects.py",
@@ -670,7 +742,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".set_default_vat()",
       "source_file": "Projects.py",
@@ -682,7 +754,7 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": ".store_ifc()",
       "source_file": "Projects.py",
@@ -694,11 +766,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "_app_settings()",
       "source_file": "Ui.py",
-      "source_location": "L298"
+      "source_location": "L300"
     },
     {
       "id": "ui_apply_catalog",
@@ -706,11 +778,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "_apply_catalog()",
       "source_file": "Ui.py",
-      "source_location": "L383"
+      "source_location": "L385"
     },
     {
       "id": "ui_catalog_step",
@@ -718,23 +790,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "_catalog_step()",
       "source_file": "Ui.py",
-      "source_location": "L446"
-    },
-    {
-      "id": "ui_chf",
-      "label": "_chf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_chf()",
-      "source_file": "Ui.py",
-      "source_location": "L35"
+      "source_location": "L448"
     },
     {
       "id": "ui_close_popover",
@@ -742,11 +802,11 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "_close_popover()",
       "source_file": "Ui.py",
-      "source_location": "L275"
+      "source_location": "L277"
     },
     {
       "id": "ui_close_project",
@@ -754,18 +814,342 @@
       "_callable": true,
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "_close_project()",
       "source_file": "Ui.py",
-      "source_location": "L223"
+      "source_location": "L225"
+    },
+    {
+      "id": "ui_decimal",
+      "label": "_decimal()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_decimal()",
+      "source_file": "Ui.py",
+      "source_location": "L48"
+    },
+    {
+      "id": "ui_header",
+      "label": "_header()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_header()",
+      "source_file": "Ui.py",
+      "source_location": "L252"
+    },
+    {
+      "id": "ui_ifc_step",
+      "label": "_ifc_step()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_ifc_step()",
+      "source_file": "Ui.py",
+      "source_location": "L494"
+    },
+    {
+      "id": "ui_load_model",
+      "label": "_load_model()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_load_model()",
+      "source_file": "Ui.py",
+      "source_location": "L691"
+    },
+    {
+      "id": "ui_match_catalog",
+      "label": "_match_catalog()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_match_catalog()",
+      "source_file": "Ui.py",
+      "source_location": "L374"
+    },
+    {
+      "id": "ui_navigation",
+      "label": "_navigation()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_navigation()",
+      "source_file": "Ui.py",
+      "source_location": "L230"
+    },
+    {
+      "id": "ui_popover",
+      "label": "_popover()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_popover()",
+      "source_file": "Ui.py",
+      "source_location": "L270"
+    },
+    {
+      "id": "ui_price_editor",
+      "label": "_price_editor()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_price_editor()",
+      "source_file": "Ui.py",
+      "source_location": "L517"
+    },
+    {
+      "id": "ui_project_fields",
+      "label": "_project_fields()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_project_fields()",
+      "source_file": "Ui.py",
+      "source_location": "L281"
+    },
+    {
+      "id": "ui_run",
+      "label": "run()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "run()",
+      "source_file": "Ui.py",
+      "source_location": "L701"
+    },
+    {
+      "id": "ui_save",
+      "label": "_save()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_save()",
+      "source_file": "Ui.py",
+      "source_location": "L213"
+    },
+    {
+      "id": "ui_variant_actions",
+      "label": "_variant_actions()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 14,
+      "community_name": "Project",
+      "file_type": "code",
+      "norm_label": "_variant_actions()",
+      "source_file": "Ui.py",
+      "source_location": "L348"
+    },
+    {
+      "id": "export_excel_value",
+      "label": "_excel_value()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_excel_value()",
+      "source_file": "Export.py",
+      "source_location": "L89"
+    },
+    {
+      "id": "export_export_excel",
+      "label": "export_excel()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "export_excel()",
+      "source_file": "Export.py",
+      "source_location": "L98"
+    },
+    {
+      "id": "export_export_excel_status",
+      "label": "status()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "status()",
+      "source_file": "Export.py",
+      "source_location": "L139"
+    },
+    {
+      "id": "export_export_pdf",
+      "label": "export_pdf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "export_pdf()",
+      "source_file": "Export.py",
+      "source_location": "L196"
+    },
+    {
+      "id": "export_export_pdf_zip",
+      "label": "export_pdf_zip()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "export_pdf_zip()",
+      "source_file": "Export.py",
+      "source_location": "L261"
+    },
+    {
+      "id": "export_money",
+      "label": "_money()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_money()",
+      "source_file": "Export.py",
+      "source_location": "L59"
+    },
+    {
+      "id": "export_partial_status",
+      "label": "_partial_status()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_partial_status()",
+      "source_file": "Export.py",
+      "source_location": "L46"
+    },
+    {
+      "id": "export_pdf_status",
+      "label": "_pdf_status()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_pdf_status()",
+      "source_file": "Export.py",
+      "source_location": "L191"
+    },
+    {
+      "id": "export_pdf_text",
+      "label": "_pdf_text()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_pdf_text()",
+      "source_file": "Export.py",
+      "source_location": "L187"
+    },
+    {
+      "id": "export_position_status",
+      "label": "_position_status()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_position_status()",
+      "source_file": "Export.py",
+      "source_location": "L50"
+    },
+    {
+      "id": "export_quantity",
+      "label": "_quantity()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_quantity()",
+      "source_file": "Export.py",
+      "source_location": "L72"
+    },
+    {
+      "id": "export_rate",
+      "label": "_rate()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_rate()",
+      "source_file": "Export.py",
+      "source_location": "L68"
+    },
+    {
+      "id": "export_status_color",
+      "label": "_status_color()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_status_color()",
+      "source_file": "Export.py",
+      "source_location": "L80"
+    },
+    {
+      "id": "export_text_cell",
+      "label": "_text_cell()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_text_cell()",
+      "source_file": "Export.py",
+      "source_location": "L84"
+    },
+    {
+      "id": "ui_chf",
+      "label": "_chf()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "_chf()",
+      "source_file": "Ui.py",
+      "source_location": "L35"
     },
     {
       "id": "ui_comparison_position",
       "label": "_comparison_position()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_comparison_position()",
@@ -777,55 +1161,55 @@
       "label": "_comparison_row()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_comparison_row()",
       "source_file": "Ui.py",
-      "source_location": "L611"
+      "source_location": "L626"
     },
     {
       "id": "ui_comparison_step",
       "label": "_comparison_step()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_comparison_step()",
       "source_file": "Ui.py",
-      "source_location": "L617"
+      "source_location": "L632"
     },
     {
       "id": "ui_cost_step",
       "label": "_cost_step()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_cost_step()",
       "source_file": "Ui.py",
-      "source_location": "L570"
+      "source_location": "L572"
     },
     {
       "id": "ui_cost_summary",
       "label": "_cost_summary()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_cost_summary()",
       "source_file": "Ui.py",
-      "source_location": "L336"
+      "source_location": "L338"
     },
     {
       "id": "ui_costs_for_variant",
       "label": "_costs_for_variant()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_costs_for_variant()",
@@ -833,23 +1217,11 @@
       "source_location": "L70"
     },
     {
-      "id": "ui_decimal",
-      "label": "_decimal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_decimal()",
-      "source_file": "Ui.py",
-      "source_location": "L48"
-    },
-    {
       "id": "ui_distinct_labels",
       "label": "_distinct_labels()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_distinct_labels()",
@@ -857,59 +1229,23 @@
       "source_location": "L61"
     },
     {
-      "id": "ui_header",
-      "label": "_header()",
+      "id": "ui_export_step",
+      "label": "_export_step()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
-      "norm_label": "_header()",
+      "norm_label": "_export_step()",
       "source_file": "Ui.py",
-      "source_location": "L250"
-    },
-    {
-      "id": "ui_ifc_step",
-      "label": "_ifc_step()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_ifc_step()",
-      "source_file": "Ui.py",
-      "source_location": "L492"
-    },
-    {
-      "id": "ui_load_model",
-      "label": "_load_model()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_load_model()",
-      "source_file": "Ui.py",
-      "source_location": "L680"
-    },
-    {
-      "id": "ui_match_catalog",
-      "label": "_match_catalog()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_match_catalog()",
-      "source_file": "Ui.py",
-      "source_location": "L372"
+      "source_location": "L666"
     },
     {
       "id": "ui_missing",
       "label": "_missing()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_missing()",
@@ -917,47 +1253,35 @@
       "source_location": "L98"
     },
     {
-      "id": "ui_navigation",
-      "label": "_navigation()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_navigation()",
-      "source_file": "Ui.py",
-      "source_location": "L228"
-    },
-    {
       "id": "ui_open",
       "label": "_open()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_open()",
       "source_file": "Ui.py",
-      "source_location": "L218"
+      "source_location": "L220"
     },
     {
       "id": "ui_page_title",
       "label": "_page_title()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_page_title()",
       "source_file": "Ui.py",
-      "source_location": "L262"
+      "source_location": "L264"
     },
     {
       "id": "ui_percent",
       "label": "_percent()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_percent()",
@@ -969,7 +1293,7 @@
       "label": "_plain()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_plain()",
@@ -977,23 +1301,11 @@
       "source_location": "L43"
     },
     {
-      "id": "ui_popover",
-      "label": "_popover()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_popover()",
-      "source_file": "Ui.py",
-      "source_location": "L268"
-    },
-    {
       "id": "ui_position_quantity",
       "label": "_position_quantity()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_position_quantity()",
@@ -1001,47 +1313,23 @@
       "source_location": "L79"
     },
     {
-      "id": "ui_price_editor",
-      "label": "_price_editor()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_price_editor()",
-      "source_file": "Ui.py",
-      "source_location": "L515"
-    },
-    {
-      "id": "ui_project_fields",
-      "label": "_project_fields()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_project_fields()",
-      "source_file": "Ui.py",
-      "source_location": "L279"
-    },
-    {
       "id": "ui_project_list",
       "label": "_project_list()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_project_list()",
       "source_file": "Ui.py",
-      "source_location": "L311"
+      "source_location": "L313"
     },
     {
       "id": "ui_quantity_label",
       "label": "_quantity_label()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_quantity_label()",
@@ -1049,35 +1337,11 @@
       "source_location": "L29"
     },
     {
-      "id": "ui_run",
-      "label": "run()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "run()",
-      "source_file": "Ui.py",
-      "source_location": "L690"
-    },
-    {
-      "id": "ui_save",
-      "label": "_save()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "_save()",
-      "source_file": "Ui.py",
-      "source_location": "L211"
-    },
-    {
       "id": "ui_status_mark",
       "label": "_status_mark()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_status_mark()",
@@ -1085,196 +1349,28 @@
       "source_location": "L83"
     },
     {
-      "id": "ui_variant_actions",
-      "label": "_variant_actions()",
+      "id": "ui_variant_choice",
+      "label": "_variant_choice()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
-      "norm_label": "_variant_actions()",
+      "norm_label": "_variant_choice()",
       "source_file": "Ui.py",
-      "source_location": "L346"
+      "source_location": "L613"
     },
     {
       "id": "ui_variant_labels",
       "label": "_variant_labels()",
       "_callable": true,
       "_origin": "ast",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "_variant_labels()",
       "source_file": "Ui.py",
       "source_location": "L66"
-    },
-    {
-      "id": "export_excel_value",
-      "label": "_excel_value()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_excel_value()",
-      "source_file": "Export.py",
-      "source_location": "L87"
-    },
-    {
-      "id": "export_export_excel",
-      "label": "export_excel()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "export_excel()",
-      "source_file": "Export.py",
-      "source_location": "L96"
-    },
-    {
-      "id": "export_export_excel_status",
-      "label": "status()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "status()",
-      "source_file": "Export.py",
-      "source_location": "L137"
-    },
-    {
-      "id": "export_export_pdf",
-      "label": "export_pdf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "export_pdf()",
-      "source_file": "Export.py",
-      "source_location": "L194"
-    },
-    {
-      "id": "export_money",
-      "label": "_money()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_money()",
-      "source_file": "Export.py",
-      "source_location": "L57"
-    },
-    {
-      "id": "export_partial_status",
-      "label": "_partial_status()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_partial_status()",
-      "source_file": "Export.py",
-      "source_location": "L44"
-    },
-    {
-      "id": "export_pdf_status",
-      "label": "_pdf_status()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_pdf_status()",
-      "source_file": "Export.py",
-      "source_location": "L189"
-    },
-    {
-      "id": "export_pdf_text",
-      "label": "_pdf_text()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_pdf_text()",
-      "source_file": "Export.py",
-      "source_location": "L185"
-    },
-    {
-      "id": "export_position_status",
-      "label": "_position_status()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_position_status()",
-      "source_file": "Export.py",
-      "source_location": "L48"
-    },
-    {
-      "id": "export_quantity",
-      "label": "_quantity()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_quantity()",
-      "source_file": "Export.py",
-      "source_location": "L70"
-    },
-    {
-      "id": "export_rate",
-      "label": "_rate()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_rate()",
-      "source_file": "Export.py",
-      "source_location": "L66"
-    },
-    {
-      "id": "export_status_color",
-      "label": "_status_color()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_status_color()",
-      "source_file": "Export.py",
-      "source_location": "L78"
-    },
-    {
-      "id": "export_text_cell",
-      "label": "_text_cell()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_text_cell()",
-      "source_file": "Export.py",
-      "source_location": "L82"
-    },
-    {
-      "id": "ui_export_step",
-      "label": "_export_step()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "_export_step()",
-      "source_file": "Ui.py",
-      "source_location": "L658"
     },
     {
       "id": "geometry_calculate_area",
@@ -1577,76 +1673,76 @@
       "source_location": "L16"
     },
     {
-      "id": "catalog_catalog_missing_positions",
-      "label": ".missing_positions()",
+      "id": "catalog_selection_price_selection",
+      "label": ".price_selection()",
       "_callable": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": ".missing_positions()",
+      "norm_label": ".price_selection()",
       "source_file": "Catalog.py",
-      "source_location": "L97"
+      "source_location": "L116"
     },
     {
-      "id": "catalog_price",
-      "label": "_price()",
+      "id": "cost_calculator_as_decimal",
+      "label": "as_decimal()",
       "_callable": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": "_price()",
-      "source_file": "Catalog.py",
-      "source_location": "L47"
+      "norm_label": "as_decimal()",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L84"
     },
     {
-      "id": "catalog_selection_post_init",
-      "label": ".__post_init__()",
+      "id": "cost_calculator_calculate_costs",
+      "label": "calculate_costs()",
       "_callable": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": ".__post_init__()",
-      "source_file": "Catalog.py",
-      "source_location": "L110"
+      "norm_label": "calculate_costs()",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L118"
     },
     {
-      "id": "catalog_switch_selection",
-      "label": "switch_selection()",
+      "id": "cost_calculator_known_sum",
+      "label": "known_sum()",
       "_callable": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": "switch_selection()",
-      "source_file": "Catalog.py",
-      "source_location": "L122"
+      "norm_label": "known_sum()",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L95"
     },
     {
-      "id": "projects_project_active_variant",
-      "label": ".active_variant()",
+      "id": "cost_calculator_position_cost",
+      "label": "position_cost()",
       "_callable": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": ".active_variant()",
-      "source_file": "Projects.py",
-      "source_location": "L40"
+      "norm_label": "position_cost()",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L100"
     },
     {
-      "id": "projects_project_from_data",
-      "label": ".from_data()",
+      "id": "cost_calculator_round_chf",
+      "label": "round_chf()",
       "_callable": true,
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": ".from_data()",
-      "source_file": "Projects.py",
-      "source_location": "L68"
+      "norm_label": "round_chf()",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L91"
     },
     {
       "id": "viewer_model_append",
@@ -1791,78 +1887,6 @@
       "norm_label": "updatedetails()",
       "source_file": "viewer/model.js",
       "source_location": "L39"
-    },
-    {
-      "id": "catalog_selection_price_selection",
-      "label": ".price_selection()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": ".price_selection()",
-      "source_file": "Catalog.py",
-      "source_location": "L116"
-    },
-    {
-      "id": "cost_calculator_as_decimal",
-      "label": "as_decimal()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "as_decimal()",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L84"
-    },
-    {
-      "id": "cost_calculator_calculate_costs",
-      "label": "calculate_costs()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "calculate_costs()",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L118"
-    },
-    {
-      "id": "cost_calculator_known_sum",
-      "label": "known_sum()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "known_sum()",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L95"
-    },
-    {
-      "id": "cost_calculator_position_cost",
-      "label": "position_cost()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "position_cost()",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L100"
-    },
-    {
-      "id": "cost_calculator_round_chf",
-      "label": "round_chf()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "round_chf()",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L91"
     },
     {
       "id": "codex_skills_graphify_skill",
@@ -2169,6 +2193,17 @@
       "source_location": "L49"
     },
     {
+      "id": "catalog_py_decimal",
+      "label": "Decimal",
+      "_origin": "ast",
+      "community": 1,
+      "community_name": "CatalogStore",
+      "file_type": "code",
+      "norm_label": "decimal",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "catalog_py_path",
       "label": "Path",
       "_origin": "ast",
@@ -2345,13 +2380,13 @@
       "source_location": "L7"
     },
     {
-      "id": "ifc_reader_py_valueerror",
-      "label": "ValueError",
+      "id": "catalog_py_strenum",
+      "label": "StrEnum",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
-      "norm_label": "valueerror",
+      "norm_label": "strenum",
       "source_file": "",
       "source_location": ""
     },
@@ -2360,7 +2395,7 @@
       "label": "Main.py",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "main.py",
       "source_file": "Main.py",
@@ -2371,7 +2406,7 @@
       "label": "Decimal",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "decimal",
       "source_file": "",
@@ -2382,7 +2417,7 @@
       "label": "Path",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "path",
       "source_file": "",
@@ -2393,84 +2428,29 @@
       "label": "ValueError",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "code",
       "norm_label": "valueerror",
       "source_file": "",
       "source_location": ""
     },
     {
-      "id": "ui",
-      "label": "Ui.py",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "ui.py",
-      "source_file": "Ui.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "ui_py_decimal",
-      "label": "Decimal",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "code",
-      "norm_label": "decimal",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "ui_rationale_1",
-      "label": "Gef\u00fchrte Streamlit-Oberfl\u00e4che des IFC-Kostenrechners.",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "rationale",
-      "norm_label": "gefuhrte streamlit-oberflache des ifc-kostenrechners.",
-      "source_file": "Ui.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "ui_rationale_269",
+      "id": "ui_rationale_271",
       "label": "Aufklappfenster, das sich nach dem Speichern mit _close_popover schliesst.",
       "_origin": "ast",
       "community": 14,
-      "community_name": "Ui.py",
+      "community_name": "Project",
       "file_type": "rationale",
       "norm_label": "aufklappfenster, das sich nach dem speichern mit _close_popover schliesst.",
       "source_file": "Ui.py",
-      "source_location": "L269"
-    },
-    {
-      "id": "ui_rationale_44",
-      "label": "Eingegebenen Text ohne Markdown-Wirkung anzeigen.",
-      "_origin": "ast",
-      "community": 14,
-      "community_name": "Ui.py",
-      "file_type": "rationale",
-      "norm_label": "eingegebenen text ohne markdown-wirkung anzeigen.",
-      "source_file": "Ui.py",
-      "source_location": "L44"
-    },
-    {
-      "id": "cost_calculator_py_strenum",
-      "label": "StrEnum",
-      "_origin": "ast",
-      "community": 15,
-      "community_name": "Export.py",
-      "file_type": "code",
-      "norm_label": "strenum",
-      "source_file": "",
-      "source_location": ""
+      "source_location": "L271"
     },
     {
       "id": "export",
       "label": "Export.py",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "export.py",
       "source_file": "Export.py",
@@ -2481,7 +2461,7 @@
       "label": "Decimal",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "decimal",
       "source_file": "",
@@ -2492,7 +2472,7 @@
       "label": "Paragraph",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "paragraph",
       "source_file": "",
@@ -2503,22 +2483,99 @@
       "label": "ParagraphStyle",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "code",
       "norm_label": "paragraphstyle",
       "source_file": "",
       "source_location": ""
     },
     {
+      "id": "ui",
+      "label": "Ui.py",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "ui.py",
+      "source_file": "Ui.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_py_decimal",
+      "label": "Decimal",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "code",
+      "norm_label": "decimal",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "cost_calculator_rationale_45",
+      "label": "Projektweit zusammengefasste Mengen, je Fl\u00e4che in m\u00b2 und je T\u00fcr in St\u00fcck.",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "rationale",
+      "norm_label": "projektweit zusammengefasste mengen, je flache in m2 und je tur in stuck.",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L45"
+    },
+    {
       "id": "export_rationale_1",
       "label": "Schreibt die berechneten Ergebnisse ausgew\u00e4hlter Varianten nach Excel und PDF.",
       "_origin": "ast",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "file_type": "rationale",
       "norm_label": "schreibt die berechneten ergebnisse ausgewahlter varianten nach excel und pdf.",
       "source_file": "Export.py",
       "source_location": "L1"
+    },
+    {
+      "id": "export_rationale_262",
+      "label": "Ein PDF pro Variante. Die Nummer h\u00e4lt gleich lautende Dateinamen auseinander.",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "rationale",
+      "norm_label": "ein pdf pro variante. die nummer halt gleich lautende dateinamen auseinander.",
+      "source_file": "Export.py",
+      "source_location": "L262"
+    },
+    {
+      "id": "ui_rationale_1",
+      "label": "Gef\u00fchrte Streamlit-Oberfl\u00e4che des IFC-Kostenrechners.",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "rationale",
+      "norm_label": "gefuhrte streamlit-oberflache des ifc-kostenrechners.",
+      "source_file": "Ui.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "ui_rationale_44",
+      "label": "Eingegebenen Text ohne Markdown-Wirkung anzeigen.",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "rationale",
+      "norm_label": "eingegebenen text ohne markdown-wirkung anzeigen.",
+      "source_file": "Ui.py",
+      "source_location": "L44"
+    },
+    {
+      "id": "ui_rationale_614",
+      "label": "Reiter wie auf der Kostenseite, aber mit mehreren aktiven Varianten.",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "Ui.py",
+      "file_type": "rationale",
+      "norm_label": "reiter wie auf der kostenseite, aber mit mehreren aktiven varianten.",
+      "source_file": "Ui.py",
+      "source_location": "L614"
     },
     {
       "id": "cache_data",
@@ -2609,6 +2666,17 @@
       "source_location": ""
     },
     {
+      "id": "ifc_reader_py_valueerror",
+      "label": "ValueError",
+      "_origin": "ast",
+      "community": 16,
+      "community_name": "Model_view.py",
+      "file_type": "code",
+      "norm_label": "valueerror",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "model_view",
       "label": "Model_view.py",
       "_origin": "ast",
@@ -2651,17 +2719,6 @@
       "norm_label": "bekannte teilmenge. none bedeutet, dass keine menge ermittelt wurde.",
       "source_file": "Cost_calculator.py",
       "source_location": "L37"
-    },
-    {
-      "id": "cost_calculator_rationale_45",
-      "label": "Projektweit zusammengefasste Mengen, je Fl\u00e4che in m\u00b2 und je T\u00fcr in St\u00fcck.",
-      "_origin": "ast",
-      "community": 16,
-      "community_name": "Model_view.py",
-      "file_type": "rationale",
-      "norm_label": "projektweit zusammengefasste mengen, je flache in m2 und je tur in stuck.",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L45"
     },
     {
       "id": "geometry_rationale_1",
@@ -2785,7 +2842,29 @@
       "source_location": "L1"
     },
     {
-      "id": "catalog_py_decimal",
+      "id": "catalog_py_valueerror",
+      "label": "ValueError",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "Catalog.py",
+      "file_type": "code",
+      "norm_label": "valueerror",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "cost_calculator",
+      "label": "Cost_calculator.py",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "Catalog.py",
+      "file_type": "code",
+      "norm_label": "cost_calculator.py",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cost_calculator_py_decimal",
       "label": "Decimal",
       "_origin": "ast",
       "community": 17,
@@ -2796,7 +2875,7 @@
       "source_location": ""
     },
     {
-      "id": "catalog_py_strenum",
+      "id": "cost_calculator_py_strenum",
       "label": "StrEnum",
       "_origin": "ast",
       "community": 17,
@@ -2807,13 +2886,13 @@
       "source_location": ""
     },
     {
-      "id": "catalog_py_valueerror",
-      "label": "ValueError",
+      "id": "number",
+      "label": "Number",
       "_origin": "ast",
       "community": 17,
       "community_name": "Catalog.py",
       "file_type": "code",
-      "norm_label": "valueerror",
+      "norm_label": "number",
       "source_file": "",
       "source_location": ""
     },
@@ -2838,6 +2917,39 @@
       "norm_label": "preiskataloge einlesen, speichern und positionsbezogene preise auswahlen.",
       "source_file": "Catalog.py",
       "source_location": "L1"
+    },
+    {
+      "id": "cost_calculator_rationale_1",
+      "label": "Berechnet die acht festen Kostenpositionen einer Variante in CHF.",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "Catalog.py",
+      "file_type": "rationale",
+      "norm_label": "berechnet die acht festen kostenpositionen einer variante in chf.",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L1"
+    },
+    {
+      "id": "cost_calculator_rationale_125",
+      "label": "Berechnet eine Variante. Die Werte 0 und None stehen f\u00fcr Nullbetrag und offen.",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "Catalog.py",
+      "file_type": "rationale",
+      "norm_label": "berechnet eine variante. die werte 0 und none stehen fur nullbetrag und offen.",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L125"
+    },
+    {
+      "id": "cost_calculator_rationale_56",
+      "label": "Preise f\u00fcr eine gew\u00e4hlte Material- oder Systemzuordnung.",
+      "_origin": "ast",
+      "community": 17,
+      "community_name": "Catalog.py",
+      "file_type": "rationale",
+      "norm_label": "preise fur eine gewahlte material- oder systemzuordnung.",
+      "source_file": "Cost_calculator.py",
+      "source_location": "L56"
     },
     {
       "id": "projects_rationale_1",
@@ -3243,72 +3355,6 @@
       "source_location": "L1"
     },
     {
-      "id": "cost_calculator",
-      "label": "Cost_calculator.py",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "cost_calculator.py",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cost_calculator_py_decimal",
-      "label": "Decimal",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "decimal",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "number",
-      "label": "Number",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "code",
-      "norm_label": "number",
-      "source_file": "",
-      "source_location": ""
-    },
-    {
-      "id": "cost_calculator_rationale_1",
-      "label": "Berechnet die acht festen Kostenpositionen einer Variante in CHF.",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "rationale",
-      "norm_label": "berechnet die acht festen kostenpositionen einer variante in chf.",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L1"
-    },
-    {
-      "id": "cost_calculator_rationale_125",
-      "label": "Berechnet eine Variante. Die Werte 0 und None stehen f\u00fcr Nullbetrag und offen.",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "rationale",
-      "norm_label": "berechnet eine variante. die werte 0 und none stehen fur nullbetrag und offen.",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L125"
-    },
-    {
-      "id": "cost_calculator_rationale_56",
-      "label": "Preise f\u00fcr eine gew\u00e4hlte Material- oder Systemzuordnung.",
-      "_origin": "ast",
-      "community": 7,
-      "community_name": "Cost_calculator.py",
-      "file_type": "rationale",
-      "norm_label": "preise fur eine gewahlte material- oder systemzuordnung.",
-      "source_file": "Cost_calculator.py",
-      "source_location": "L56"
-    },
-    {
       "id": "codex_skills_graphify_references_github_and_merge",
       "label": "github-and-merge.md",
       "_origin": "ast",
@@ -3396,7 +3442,7 @@
       "id": "collections",
       "label": "collections",
       "_origin": "semantic",
-      "community": 14,
+      "community": 15,
       "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
@@ -3409,7 +3455,7 @@
       "label": "collections_abc",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "collections_abc",
@@ -3421,7 +3467,7 @@
       "label": "html",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "html",
@@ -3433,7 +3479,7 @@
       "label": "io",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "io",
@@ -3445,7 +3491,7 @@
       "label": "openpyxl",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "openpyxl",
@@ -3457,7 +3503,7 @@
       "label": "openpyxl_styles",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "openpyxl_styles",
@@ -3469,10 +3515,22 @@
       "label": "openpyxl_utils",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "openpyxl_utils",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "openpyxl_worksheet_properties",
+      "label": "openpyxl_worksheet_properties",
+      "_origin": "semantic",
+      "community": 15,
+      "community_name": "Ui.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "openpyxl_worksheet_properties",
       "source_file": "",
       "type": "external"
     },
@@ -3481,7 +3539,7 @@
       "label": "reportlab_lib",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "reportlab_lib",
@@ -3493,7 +3551,7 @@
       "label": "reportlab_lib_enums",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "reportlab_lib_enums",
@@ -3505,7 +3563,7 @@
       "label": "reportlab_lib_pagesizes",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "reportlab_lib_pagesizes",
@@ -3517,7 +3575,7 @@
       "label": "reportlab_lib_styles",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "reportlab_lib_styles",
@@ -3529,10 +3587,22 @@
       "label": "reportlab_platypus",
       "_origin": "semantic",
       "community": 15,
-      "community_name": "Export.py",
+      "community_name": "Ui.py",
       "external": true,
       "file_type": "concept",
       "norm_label": "reportlab_platypus",
+      "source_file": "",
+      "type": "external"
+    },
+    {
+      "id": "zipfile",
+      "label": "zipfile",
+      "_origin": "semantic",
+      "community": 15,
+      "community_name": "Ui.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "zipfile",
       "source_file": "",
       "type": "external"
     },
@@ -3545,18 +3615,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "base64",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "enum",
-      "label": "enum",
-      "_origin": "semantic",
-      "community": 16,
-      "community_name": "Model_view.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "enum",
       "source_file": "",
       "type": "external"
     },
@@ -3789,6 +3847,18 @@
       "type": "external"
     },
     {
+      "id": "enum",
+      "label": "enum",
+      "_origin": "semantic",
+      "community": 17,
+      "community_name": "Catalog.py",
+      "external": true,
+      "file_type": "concept",
+      "norm_label": "enum",
+      "source_file": "",
+      "type": "external"
+    },
+    {
       "id": "hashlib",
       "label": "hashlib",
       "_origin": "semantic",
@@ -3873,18 +3943,6 @@
       "type": "external"
     },
     {
-      "id": "zipfile",
-      "label": "zipfile",
-      "_origin": "semantic",
-      "community": 17,
-      "community_name": "Catalog.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "zipfile",
-      "source_file": "",
-      "type": "external"
-    },
-    {
       "id": "os",
       "label": "os",
       "_origin": "semantic",
@@ -3893,17 +3951,6 @@
       "external": true,
       "file_type": "concept",
       "norm_label": "os",
-      "source_file": "",
-      "type": "external"
-    },
-    {
-      "id": "openpyxl_worksheet_properties",
-      "label": "openpyxl_worksheet_properties",
-      "community": 15,
-      "community_name": "Export.py",
-      "external": true,
-      "file_type": "concept",
-      "norm_label": "openpyxl_worksheet_properties",
       "source_file": "",
       "type": "external"
     }
@@ -4578,7 +4625,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L89",
+      "source_location": "L91",
       "weight": 1.0
     },
     {
@@ -4590,7 +4637,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L106",
+      "source_location": "L108",
       "weight": 1.0
     },
     {
@@ -4602,7 +4649,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L144",
+      "source_location": "L146",
       "weight": 1.0
     },
     {
@@ -4614,7 +4661,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L147",
+      "source_location": "L149",
       "weight": 1.0
     },
     {
@@ -4626,7 +4673,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L153",
+      "source_location": "L155",
       "weight": 1.0
     },
     {
@@ -4638,7 +4685,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L162",
+      "source_location": "L164",
       "weight": 1.0
     },
     {
@@ -4650,7 +4697,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L139",
+      "source_location": "L141",
       "weight": 1.0
     },
     {
@@ -4662,7 +4709,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L140",
+      "source_location": "L142",
       "weight": 1.0
     },
     {
@@ -4674,7 +4721,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L219",
+      "source_location": "L221",
       "weight": 1.0
     },
     {
@@ -4686,7 +4733,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L222",
+      "source_location": "L224",
       "weight": 1.0
     },
     {
@@ -4698,7 +4745,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L225",
+      "source_location": "L227",
       "weight": 1.0
     },
     {
@@ -4710,7 +4757,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L226",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -4722,7 +4769,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L226",
+      "source_location": "L228",
       "weight": 1.0
     },
     {
@@ -4734,7 +4781,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L237",
+      "source_location": "L239",
       "weight": 1.0
     },
     {
@@ -4746,7 +4793,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L251",
+      "source_location": "L253",
+      "weight": 1.0
+    },
+    {
+      "source": "export_export_pdf_zip",
+      "target": "export_export_pdf",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Export.py",
+      "source_location": "L267",
       "weight": 1.0
     },
     {
@@ -4758,7 +4817,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L190",
+      "source_location": "L192",
       "weight": 1.0
     },
     {
@@ -5430,7 +5489,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L304",
+      "source_location": "L306",
       "weight": 1.0
     },
     {
@@ -5442,7 +5501,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L412",
+      "source_location": "L414",
       "weight": 1.0
     },
     {
@@ -5454,7 +5513,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L437",
+      "source_location": "L439",
       "weight": 1.0
     },
     {
@@ -5466,7 +5525,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L447",
+      "source_location": "L449",
       "weight": 1.0
     },
     {
@@ -5478,7 +5537,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L453",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -5490,7 +5549,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L453",
+      "source_location": "L455",
       "weight": 1.0
     },
     {
@@ -5502,7 +5561,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L464",
+      "source_location": "L466",
       "weight": 1.0
     },
     {
@@ -5514,7 +5573,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L471",
+      "source_location": "L473",
       "weight": 1.0
     },
     {
@@ -5526,7 +5585,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L474",
+      "source_location": "L476",
       "weight": 1.0
     },
     {
@@ -5538,7 +5597,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L482",
+      "source_location": "L484",
       "weight": 1.0
     },
     {
@@ -5550,7 +5609,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L485",
+      "source_location": "L487",
       "weight": 1.0
     },
     {
@@ -5562,7 +5621,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L486",
+      "source_location": "L488",
       "weight": 1.0
     },
     {
@@ -5574,7 +5633,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L489",
+      "source_location": "L491",
       "weight": 1.0
     },
     {
@@ -5622,7 +5681,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L618",
+      "source_location": "L633",
       "weight": 1.0
     },
     {
@@ -5634,7 +5693,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L621",
+      "source_location": "L635",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_comparison_step",
+      "target": "ui_variant_choice",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L636",
       "weight": 1.0
     },
     {
@@ -5646,7 +5717,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L630",
+      "source_location": "L638",
       "weight": 1.0
     },
     {
@@ -5658,7 +5729,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L630",
+      "source_location": "L638",
       "weight": 1.0
     },
     {
@@ -5670,48 +5741,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L634",
+      "source_location": "L642",
       "weight": 1.0
     },
     {
       "source": "ui_comparison_step",
       "target": "ui_position_quantity",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L637",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_comparison_step",
-      "target": "ui_comparison_position",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L641",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_comparison_step",
-      "target": "ui_chf",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L644",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_comparison_step",
-      "target": "ui_percent",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5723,6 +5758,42 @@
     },
     {
       "source": "ui_comparison_step",
+      "target": "ui_comparison_position",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L649",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_comparison_step",
+      "target": "ui_chf",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L652",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_comparison_step",
+      "target": "ui_percent",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L653",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_comparison_step",
       "target": "ui_status_mark",
       "relation": "calls",
       "_origin": "ast",
@@ -5730,7 +5801,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L647",
+      "source_location": "L655",
       "weight": 1.0
     },
     {
@@ -5742,7 +5813,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L654",
+      "source_location": "L662",
       "weight": 1.0
     },
     {
@@ -5754,7 +5825,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L572",
+      "source_location": "L574",
       "weight": 1.0
     },
     {
@@ -5766,7 +5837,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L573",
+      "source_location": "L575",
       "weight": 1.0
     },
     {
@@ -5778,7 +5849,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L574",
+      "source_location": "L576",
       "weight": 1.0
     },
     {
@@ -5790,7 +5861,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L579",
+      "source_location": "L581",
       "weight": 1.0
     },
     {
@@ -5802,7 +5873,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L593",
+      "source_location": "L595",
       "weight": 1.0
     },
     {
@@ -5814,7 +5885,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L594",
+      "source_location": "L596",
       "weight": 1.0
     },
     {
@@ -5826,7 +5897,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L595",
+      "source_location": "L597",
       "weight": 1.0
     },
     {
@@ -5838,7 +5909,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L606",
+      "source_location": "L608",
       "weight": 1.0
     },
     {
@@ -5850,7 +5921,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L608",
+      "source_location": "L610",
       "weight": 1.0
     },
     {
@@ -5862,7 +5933,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L339",
+      "source_location": "L341",
       "weight": 1.0
     },
     {
@@ -5874,7 +5945,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L342",
+      "source_location": "L344",
       "weight": 1.0
     },
     {
@@ -5886,7 +5957,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L343",
+      "source_location": "L345",
       "weight": 1.0
     },
     {
@@ -5910,24 +5981,12 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L659",
+      "source_location": "L667",
       "weight": 1.0
     },
     {
       "source": "ui_export_step",
-      "target": "export_exportvariant",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L668",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_export_step",
-      "target": "ui_costs_for_variant",
+      "target": "ui_page_title",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5939,6 +5998,42 @@
     },
     {
       "source": "ui_export_step",
+      "target": "ui_variant_choice",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L670",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_export_step",
+      "target": "export_exportvariant",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L677",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_export_step",
+      "target": "ui_costs_for_variant",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L678",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_export_step",
       "target": "export_export_excel",
       "relation": "calls",
       "_origin": "ast",
@@ -5946,7 +6041,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L674",
+      "source_location": "L683",
       "weight": 1.0
     },
     {
@@ -5958,36 +6053,24 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L676",
+      "source_location": "L685",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_export_step",
+      "target": "export_export_pdf_zip",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L687",
       "weight": 1.0
     },
     {
       "source": "ui_header",
       "target": "ui_plain",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L256",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_header",
-      "target": "ui_percent",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L257",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_header",
-      "target": "ui_project_fields",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -5999,7 +6082,7 @@
     },
     {
       "source": "ui_header",
-      "target": "ui_app_settings",
+      "target": "ui_percent",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -6007,6 +6090,30 @@
       "context": "call",
       "source_file": "Ui.py",
       "source_location": "L259",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_header",
+      "target": "ui_project_fields",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L260",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_header",
+      "target": "ui_app_settings",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L261",
       "weight": 1.0
     },
     {
@@ -6018,7 +6125,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L493",
+      "source_location": "L495",
       "weight": 1.0
     },
     {
@@ -6030,7 +6137,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L496",
+      "source_location": "L498",
       "weight": 1.0
     },
     {
@@ -6042,7 +6149,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L505",
+      "source_location": "L507",
       "weight": 1.0
     },
     {
@@ -6054,7 +6161,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L512",
+      "source_location": "L514",
       "weight": 1.0
     },
     {
@@ -6066,7 +6173,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L684",
+      "source_location": "L695",
       "weight": 1.0
     },
     {
@@ -6078,7 +6185,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L247",
+      "source_location": "L249",
       "weight": 1.0
     },
     {
@@ -6102,7 +6209,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L523",
+      "source_location": "L525",
       "weight": 1.0
     },
     {
@@ -6114,7 +6221,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L527",
+      "source_location": "L529",
       "weight": 1.0
     },
     {
@@ -6126,7 +6233,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L533",
+      "source_location": "L535",
       "weight": 1.0
     },
     {
@@ -6138,7 +6245,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L538",
+      "source_location": "L540",
       "weight": 1.0
     },
     {
@@ -6150,7 +6257,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L551",
+      "source_location": "L553",
       "weight": 1.0
     },
     {
@@ -6162,7 +6269,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L554",
+      "source_location": "L556",
       "weight": 1.0
     },
     {
@@ -6174,7 +6281,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L566",
+      "source_location": "L568",
       "weight": 1.0
     },
     {
@@ -6186,7 +6293,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L280",
+      "source_location": "L282",
       "weight": 1.0
     },
     {
@@ -6198,7 +6305,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L287",
+      "source_location": "L289",
       "weight": 1.0
     },
     {
@@ -6210,7 +6317,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L294",
+      "source_location": "L296",
       "weight": 1.0
     },
     {
@@ -6222,7 +6329,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L295",
+      "source_location": "L297",
       "weight": 1.0
     },
     {
@@ -6234,7 +6341,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L312",
+      "source_location": "L314",
       "weight": 1.0
     },
     {
@@ -6246,7 +6353,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L322",
+      "source_location": "L324",
       "weight": 1.0
     },
     {
@@ -6258,7 +6365,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L329",
+      "source_location": "L331",
       "weight": 1.0
     },
     {
@@ -6270,7 +6377,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L693",
+      "source_location": "L704",
       "weight": 1.0
     },
     {
@@ -6282,7 +6389,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L694",
+      "source_location": "L705",
       "weight": 1.0
     },
     {
@@ -6294,7 +6401,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L702",
+      "source_location": "L713",
       "weight": 1.0
     },
     {
@@ -6306,7 +6413,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L704",
+      "source_location": "L715",
       "weight": 1.0
     },
     {
@@ -6318,7 +6425,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L705",
+      "source_location": "L716",
       "weight": 1.0
     },
     {
@@ -6330,19 +6437,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L707",
-      "weight": 1.0
-    },
-    {
-      "source": "ui_run",
-      "target": "ui_page_title",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "Ui.py",
-      "source_location": "L710",
+      "source_location": "L718",
       "weight": 1.0
     },
     {
@@ -6354,7 +6449,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L714",
+      "source_location": "L723",
       "weight": 1.0
     },
     {
@@ -6366,7 +6461,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L721",
+      "source_location": "L730",
       "weight": 1.0
     },
     {
@@ -6378,7 +6473,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L723",
+      "source_location": "L732",
       "weight": 1.0
     },
     {
@@ -6390,7 +6485,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L725",
+      "source_location": "L734",
       "weight": 1.0
     },
     {
@@ -6402,7 +6497,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L727",
+      "source_location": "L736",
       "weight": 1.0
     },
     {
@@ -6414,7 +6509,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L729",
+      "source_location": "L738",
       "weight": 1.0
     },
     {
@@ -6426,7 +6521,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L733",
+      "source_location": "L742",
       "weight": 1.0
     },
     {
@@ -6438,7 +6533,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L347",
+      "source_location": "L349",
       "weight": 1.0
     },
     {
@@ -6450,7 +6545,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L354",
+      "source_location": "L356",
       "weight": 1.0
     },
     {
@@ -6462,7 +6557,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L355",
+      "source_location": "L357",
       "weight": 1.0
     },
     {
@@ -6474,7 +6569,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L365",
+      "source_location": "L367",
       "weight": 1.0
     },
     {
@@ -6486,7 +6581,19 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Ui.py",
-      "source_location": "L368",
+      "source_location": "L370",
+      "weight": 1.0
+    },
+    {
+      "source": "ui_variant_choice",
+      "target": "ui_variant_labels",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "Ui.py",
+      "source_location": "L615",
       "weight": 1.0
     },
     {
@@ -6726,7 +6833,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "Export.py",
-      "source_location": "L137",
+      "source_location": "L139",
       "weight": 1.0
     },
     {
@@ -6798,7 +6905,7 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "Export.py",
-      "source_location": "L96",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -6810,7 +6917,19 @@
       "confidence_score": 1.0,
       "context": "generic_arg",
       "source_file": "Export.py",
-      "source_location": "L194",
+      "source_location": "L196",
+      "weight": 1.0
+    },
+    {
+      "source": "export_export_pdf_zip",
+      "target": "export_exportvariant",
+      "relation": "references",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "generic_arg",
+      "source_file": "Export.py",
+      "source_location": "L261",
       "weight": 1.0
     },
     {
@@ -6882,7 +7001,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "Export.py",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -6894,7 +7013,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "Export.py",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -6906,7 +7025,7 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "Export.py",
-      "source_location": "L19",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -6918,7 +7037,19 @@
       "confidence_score": 1.0,
       "context": "import",
       "source_file": "Export.py",
-      "source_location": "L19",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "export",
+      "target": "re",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "Export.py",
+      "source_location": "L8",
       "weight": 1.0
     },
     {
@@ -7439,6 +7570,18 @@
     },
     {
       "source": "ui",
+      "target": "export_export_pdf_zip",
+      "relation": "imports",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "Ui.py",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "ui",
       "target": "export_exportvariant",
       "relation": "imports",
       "_origin": "ast",
@@ -7727,19 +7870,7 @@
     },
     {
       "source": "export",
-      "target": "openpyxl_styles",
-      "relation": "imports_from",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "import",
-      "source_file": "Export.py",
-      "source_location": "L10",
-      "weight": 1.0
-    },
-    {
-      "source": "export",
-      "target": "openpyxl_utils",
+      "target": "openpyxl",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7751,7 +7882,7 @@
     },
     {
       "source": "export",
-      "target": "openpyxl_worksheet_properties",
+      "target": "openpyxl_styles",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7763,7 +7894,7 @@
     },
     {
       "source": "export",
-      "target": "reportlab_lib",
+      "target": "openpyxl_utils",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7775,7 +7906,7 @@
     },
     {
       "source": "export",
-      "target": "reportlab_lib_enums",
+      "target": "openpyxl_worksheet_properties",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7787,7 +7918,7 @@
     },
     {
       "source": "export",
-      "target": "reportlab_lib_pagesizes",
+      "target": "reportlab_lib",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7799,7 +7930,7 @@
     },
     {
       "source": "export",
-      "target": "reportlab_lib_styles",
+      "target": "reportlab_lib_enums",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7811,7 +7942,7 @@
     },
     {
       "source": "export",
-      "target": "reportlab_platypus",
+      "target": "reportlab_lib_pagesizes",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7823,7 +7954,19 @@
     },
     {
       "source": "export",
-      "target": "cost_calculator",
+      "target": "reportlab_lib_styles",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "Export.py",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "export",
+      "target": "reportlab_platypus",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -7831,6 +7974,18 @@
       "context": "import",
       "source_file": "Export.py",
       "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "export",
+      "target": "cost_calculator",
+      "relation": "imports_from",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "import",
+      "source_file": "Export.py",
+      "source_location": "L21",
       "weight": 1.0
     },
     {
@@ -7895,7 +8050,7 @@
     },
     {
       "source": "export",
-      "target": "openpyxl",
+      "target": "zipfile",
       "relation": "imports_from",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -8730,7 +8885,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L57",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -8742,7 +8897,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -8754,7 +8909,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L189",
+      "source_location": "L191",
       "weight": 1.0
     },
     {
@@ -8766,7 +8921,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L185",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -8778,7 +8933,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L48",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -8790,7 +8945,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L66",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -9018,7 +9173,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "Export.py",
-      "source_location": "L189",
+      "source_location": "L191",
       "weight": 1.0
     },
     {
@@ -9030,7 +9185,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "Export.py",
-      "source_location": "L185",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -9926,7 +10081,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L185",
+      "source_location": "L187",
       "weight": 1.0
     },
     {
@@ -9937,7 +10092,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L189",
+      "source_location": "L191",
       "weight": 1.0
     },
     {
@@ -9948,7 +10103,18 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L194",
+      "source_location": "L196",
+      "weight": 1.0
+    },
+    {
+      "source": "export",
+      "target": "export_export_pdf_zip",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Export.py",
+      "source_location": "L261",
       "weight": 1.0
     },
     {
@@ -9959,7 +10125,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L37",
+      "source_location": "L39",
       "weight": 1.0
     },
     {
@@ -9970,7 +10136,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L44",
+      "source_location": "L46",
       "weight": 1.0
     },
     {
@@ -9981,7 +10147,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L48",
+      "source_location": "L50",
       "weight": 1.0
     },
     {
@@ -9992,7 +10158,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L57",
+      "source_location": "L59",
       "weight": 1.0
     },
     {
@@ -10003,7 +10169,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L66",
+      "source_location": "L68",
       "weight": 1.0
     },
     {
@@ -10014,7 +10180,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L70",
+      "source_location": "L72",
       "weight": 1.0
     },
     {
@@ -10025,7 +10191,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L78",
+      "source_location": "L80",
       "weight": 1.0
     },
     {
@@ -10036,7 +10202,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L82",
+      "source_location": "L84",
       "weight": 1.0
     },
     {
@@ -10047,7 +10213,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L87",
+      "source_location": "L89",
       "weight": 1.0
     },
     {
@@ -10058,7 +10224,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Export.py",
-      "source_location": "L96",
+      "source_location": "L98",
       "weight": 1.0
     },
     {
@@ -10531,7 +10697,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L211",
+      "source_location": "L213",
       "weight": 1.0
     },
     {
@@ -10542,7 +10708,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L218",
+      "source_location": "L220",
       "weight": 1.0
     },
     {
@@ -10553,7 +10719,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L223",
+      "source_location": "L225",
       "weight": 1.0
     },
     {
@@ -10564,7 +10730,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L228",
+      "source_location": "L230",
       "weight": 1.0
     },
     {
@@ -10575,7 +10741,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L250",
+      "source_location": "L252",
       "weight": 1.0
     },
     {
@@ -10586,7 +10752,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L262",
+      "source_location": "L264",
       "weight": 1.0
     },
     {
@@ -10597,7 +10763,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L268",
+      "source_location": "L270",
       "weight": 1.0
     },
     {
@@ -10608,7 +10774,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L275",
+      "source_location": "L277",
       "weight": 1.0
     },
     {
@@ -10619,7 +10785,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L279",
+      "source_location": "L281",
       "weight": 1.0
     },
     {
@@ -10641,7 +10807,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L298",
+      "source_location": "L300",
       "weight": 1.0
     },
     {
@@ -10652,7 +10818,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L311",
+      "source_location": "L313",
       "weight": 1.0
     },
     {
@@ -10663,7 +10829,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L336",
+      "source_location": "L338",
       "weight": 1.0
     },
     {
@@ -10674,7 +10840,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L346",
+      "source_location": "L348",
       "weight": 1.0
     },
     {
@@ -10696,7 +10862,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 1.0
     },
     {
@@ -10707,7 +10873,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L383",
+      "source_location": "L385",
       "weight": 1.0
     },
     {
@@ -10729,7 +10895,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L392",
+      "source_location": "L394",
       "weight": 1.0
     },
     {
@@ -10751,7 +10917,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L446",
+      "source_location": "L448",
       "weight": 1.0
     },
     {
@@ -10773,7 +10939,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L492",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -10784,7 +10950,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L515",
+      "source_location": "L517",
       "weight": 1.0
     },
     {
@@ -10795,7 +10961,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L570",
+      "source_location": "L572",
       "weight": 1.0
     },
     {
@@ -10811,13 +10977,24 @@
     },
     {
       "source": "ui",
+      "target": "ui_variant_choice",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Ui.py",
+      "source_location": "L613",
+      "weight": 1.0
+    },
+    {
+      "source": "ui",
       "target": "ui_comparison_row",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L611",
+      "source_location": "L626",
       "weight": 1.0
     },
     {
@@ -10828,18 +11005,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L617",
-      "weight": 1.0
-    },
-    {
-      "source": "ui",
-      "target": "ui_export_step",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "Ui.py",
-      "source_location": "L658",
+      "source_location": "L632",
       "weight": 1.0
     },
     {
@@ -10855,24 +11021,24 @@
     },
     {
       "source": "ui",
+      "target": "ui_export_step",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Ui.py",
+      "source_location": "L666",
+      "weight": 1.0
+    },
+    {
+      "source": "ui",
       "target": "ui_load_model",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L680",
-      "weight": 1.0
-    },
-    {
-      "source": "ui",
-      "target": "ui_run",
-      "relation": "contains",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "Ui.py",
-      "source_location": "L690",
+      "source_location": "L691",
       "weight": 1.0
     },
     {
@@ -10884,6 +11050,17 @@
       "confidence_score": 1.0,
       "source_file": "Ui.py",
       "source_location": "L70",
+      "weight": 1.0
+    },
+    {
+      "source": "ui",
+      "target": "ui_run",
+      "relation": "contains",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Ui.py",
+      "source_location": "L701",
       "weight": 1.0
     },
     {
@@ -11635,6 +11812,17 @@
       "weight": 1.0
     },
     {
+      "source": "export_rationale_262",
+      "target": "export_export_pdf_zip",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Export.py",
+      "source_location": "L262",
+      "weight": 1.0
+    },
+    {
       "source": "geometry_rationale_1",
       "target": "geometry",
       "relation": "rationale_for",
@@ -11767,14 +11955,14 @@
       "weight": 1.0
     },
     {
-      "source": "ui_rationale_269",
+      "source": "ui_rationale_271",
       "target": "ui_popover",
       "relation": "rationale_for",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "Ui.py",
-      "source_location": "L269",
+      "source_location": "L271",
       "weight": 1.0
     },
     {
@@ -11789,6 +11977,17 @@
       "weight": 1.0
     },
     {
+      "source": "ui_rationale_614",
+      "target": "ui_variant_choice",
+      "relation": "rationale_for",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "Ui.py",
+      "source_location": "L614",
+      "weight": 1.0
+    },
+    {
       "source": "ui_match_catalog",
       "target": "catalog_catalogentry",
       "relation": "uses",
@@ -11797,7 +11996,7 @@
       "confidence_score": 0.95,
       "context": "generic_arg",
       "source_file": "Ui.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 0.8
     },
     {
@@ -11809,7 +12008,7 @@
       "confidence_score": 0.95,
       "context": "generic_arg",
       "source_file": "Ui.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 0.8
     },
     {
@@ -11821,7 +12020,7 @@
       "confidence_score": 0.95,
       "context": "generic_arg",
       "source_file": "Ui.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 0.8
     },
     {
@@ -11833,7 +12032,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L189",
+      "source_location": "L191",
       "weight": 0.8
     },
     {
@@ -11845,7 +12044,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L48",
+      "source_location": "L50",
       "weight": 0.8
     },
     {
@@ -11857,7 +12056,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L70",
+      "source_location": "L72",
       "weight": 0.8
     },
     {
@@ -11869,7 +12068,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Export.py",
-      "source_location": "L78",
+      "source_location": "L80",
       "weight": 0.8
     },
     {
@@ -11905,7 +12104,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L298",
+      "source_location": "L300",
       "weight": 0.8
     },
     {
@@ -11917,7 +12116,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L383",
+      "source_location": "L385",
       "weight": 0.8
     },
     {
@@ -11929,7 +12128,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L383",
+      "source_location": "L385",
       "weight": 0.8
     },
     {
@@ -11941,7 +12140,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L392",
+      "source_location": "L394",
       "weight": 0.8
     },
     {
@@ -11953,7 +12152,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L392",
+      "source_location": "L394",
       "weight": 0.8
     },
     {
@@ -11965,7 +12164,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L446",
+      "source_location": "L448",
       "weight": 0.8
     },
     {
@@ -11977,7 +12176,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L446",
+      "source_location": "L448",
       "weight": 0.8
     },
     {
@@ -11989,7 +12188,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L446",
+      "source_location": "L448",
       "weight": 0.8
     },
     {
@@ -12025,7 +12224,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L617",
+      "source_location": "L632",
       "weight": 0.8
     },
     {
@@ -12037,7 +12236,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L617",
+      "source_location": "L632",
       "weight": 0.8
     },
     {
@@ -12049,7 +12248,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L336",
+      "source_location": "L338",
       "weight": 0.8
     },
     {
@@ -12061,7 +12260,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L336",
+      "source_location": "L338",
       "weight": 0.8
     },
     {
@@ -12097,7 +12296,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L658",
+      "source_location": "L666",
       "weight": 0.8
     },
     {
@@ -12109,7 +12308,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L658",
+      "source_location": "L666",
       "weight": 0.8
     },
     {
@@ -12121,7 +12320,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L250",
+      "source_location": "L252",
       "weight": 0.8
     },
     {
@@ -12133,7 +12332,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L250",
+      "source_location": "L252",
       "weight": 0.8
     },
     {
@@ -12145,7 +12344,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L492",
+      "source_location": "L494",
       "weight": 0.8
     },
     {
@@ -12157,7 +12356,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L492",
+      "source_location": "L494",
       "weight": 0.8
     },
     {
@@ -12169,7 +12368,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L680",
+      "source_location": "L691",
       "weight": 0.8
     },
     {
@@ -12181,7 +12380,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L680",
+      "source_location": "L691",
       "weight": 0.8
     },
     {
@@ -12193,7 +12392,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 0.8
     },
     {
@@ -12205,7 +12404,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L372",
+      "source_location": "L374",
       "weight": 0.8
     },
     {
@@ -12229,7 +12428,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L228",
+      "source_location": "L230",
       "weight": 0.8
     },
     {
@@ -12241,7 +12440,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L228",
+      "source_location": "L230",
       "weight": 0.8
     },
     {
@@ -12265,7 +12464,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L515",
+      "source_location": "L517",
       "weight": 0.8
     },
     {
@@ -12277,7 +12476,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L515",
+      "source_location": "L517",
       "weight": 0.8
     },
     {
@@ -12289,7 +12488,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L515",
+      "source_location": "L517",
       "weight": 0.8
     },
     {
@@ -12301,7 +12500,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L515",
+      "source_location": "L517",
       "weight": 0.8
     },
     {
@@ -12313,7 +12512,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L279",
+      "source_location": "L281",
       "weight": 0.8
     },
     {
@@ -12325,7 +12524,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L279",
+      "source_location": "L281",
       "weight": 0.8
     },
     {
@@ -12337,7 +12536,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L311",
+      "source_location": "L313",
       "weight": 0.8
     },
     {
@@ -12349,7 +12548,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L311",
+      "source_location": "L313",
       "weight": 0.8
     },
     {
@@ -12361,7 +12560,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L211",
+      "source_location": "L213",
       "weight": 0.8
     },
     {
@@ -12373,7 +12572,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L211",
+      "source_location": "L213",
       "weight": 0.8
     },
     {
@@ -12397,7 +12596,7 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L346",
+      "source_location": "L348",
       "weight": 0.8
     },
     {
@@ -12409,7 +12608,19 @@
       "confidence_score": 0.95,
       "context": "parameter_type",
       "source_file": "Ui.py",
-      "source_location": "L346",
+      "source_location": "L348",
+      "weight": 0.8
+    },
+    {
+      "source": "ui_variant_choice",
+      "target": "projects_project",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "context": "parameter_type",
+      "source_file": "Ui.py",
+      "source_location": "L613",
       "weight": 0.8
     },
     {
@@ -12476,7 +12687,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Export.py",
-      "source_location": "L137",
+      "source_location": "L139",
       "weight": 0.8
     },
     {
@@ -12487,7 +12698,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Export.py",
-      "source_location": "L39",
+      "source_location": "L41",
       "weight": 0.8
     },
     {
@@ -12498,7 +12709,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Export.py",
-      "source_location": "L40",
+      "source_location": "L42",
       "weight": 0.8
     },
     {
@@ -12509,7 +12720,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Export.py",
-      "source_location": "L45",
+      "source_location": "L47",
       "weight": 0.8
     },
     {
@@ -12520,7 +12731,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Export.py",
-      "source_location": "L50",
+      "source_location": "L52",
       "weight": 0.8
     },
     {
@@ -12652,7 +12863,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L460",
+      "source_location": "L462",
       "weight": 0.8
     },
     {
@@ -12663,7 +12874,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L650",
+      "source_location": "L658",
       "weight": 0.8
     },
     {
@@ -12674,7 +12885,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L601",
+      "source_location": "L603",
       "weight": 0.8
     },
     {
@@ -12685,29 +12896,29 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L608",
+      "source_location": "L610",
       "weight": 0.8
     },
     {
       "source": "ui_cost_summary",
       "target": "cost_calculator_status",
-      "relation": "uses",
-      "_origin": "ast",
-      "confidence": "INFERRED",
-      "confidence_score": 0.95,
-      "source_file": "Ui.py",
-      "source_location": "L340",
-      "weight": 0.8
-    },
-    {
-      "source": "ui_cost_summary",
-      "target": "cost_calculator_position",
       "relation": "uses",
       "_origin": "ast",
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
       "source_location": "L342",
+      "weight": 0.8
+    },
+    {
+      "source": "ui_cost_summary",
+      "target": "cost_calculator_position",
+      "relation": "uses",
+      "_origin": "ast",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "Ui.py",
+      "source_location": "L344",
       "weight": 0.8
     },
     {
@@ -12718,7 +12929,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L507",
+      "source_location": "L509",
       "weight": 0.8
     },
     {
@@ -12729,7 +12940,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L545",
+      "source_location": "L547",
       "weight": 0.8
     },
     {
@@ -12740,7 +12951,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L702",
+      "source_location": "L713",
       "weight": 0.8
     },
     {
@@ -12751,7 +12962,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L715",
+      "source_location": "L724",
       "weight": 0.8
     },
     {
@@ -12762,7 +12973,7 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L730",
+      "source_location": "L739",
       "weight": 0.8
     },
     {
@@ -12773,10 +12984,10 @@
       "confidence": "INFERRED",
       "confidence_score": 0.95,
       "source_file": "Ui.py",
-      "source_location": "L730",
+      "source_location": "L739",
       "weight": 0.8
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "278191dc10e8fd5eb703c87a2ef216b6f13fabc8"
+  "built_at_commit": "7cc8295dad51a077c2bf5277afe3fa513ed84aa8"
 }

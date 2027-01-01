@@ -37,7 +37,7 @@ Alternativ könnt ihr die Anwendung in PowerShell starten. Öffnet die angezeigt
 3. Rechts auf derselben Seite importiert ihr das **IFC-Modell** einmalig. Die App speichert es lokal und öffnet es beim nächsten Besuch mit dem Projekt.
 4. Unter **Kosten** öffnet ihr links eine Position und wählt ein Material oder System. Das Grundstück ist ein Pauschalpreis und beginnt bei CHF 0. Mit **＋** erstellt ihr Varianten mit eigenen Werten oder kopiert die Werte einer bestehenden Variante. Der Viewer rechts hebt die ausgewählten Flächen hervor. Wenn die IFC-Seite einer Wand offen ist, zeigt er die möglichen Flächen und einen Hinweis. Über Geschoss- und Elementfilter grenzt ihr die Ansicht ein.
 5. Im **Variantenvergleich** blendet ihr Varianten über die Reiter ein und aus. Ein grünes Quadrat steht für vollständige, ein oranges für unvollständige Beträge. Unten steht, was noch fehlt.
-6. Unter **Export** wählt ihr Varianten und ladet die Ergebnisse als Excel oder PDF herunter.
+6. Unter **Export** wählt ihr die Varianten über die Reiter und ladet sie als Excel oder PDF herunter. **PDF zusammen** liefert ein Dokument mit allen ausgewählten Varianten, **PDF einzeln** ein ZIP mit einem Dokument pro Variante.
 
 ## Mengen und Kosten
 

@@ -12,7 +12,7 @@ import streamlit as st
 
 from Catalog import Catalog, CatalogEntry, CatalogError, CatalogStore, POSITION_UNITS, Selection, SwitchDecision, switch_selection
 from Cost_calculator import LUMP_SUMS, ModelQuantities, Position, PositionCost, Status, calculate_costs
-from Export import ExportVariant, export_excel, export_pdf
+from Export import ExportVariant, export_excel, export_pdf, export_pdf_zip
 from Ifc_reader import IfcImportError
 from Model_view import prepare_model, show_viewer
 from Projects import Project, ProjectConflict, ProjectStore, Variant
@@ -152,12 +152,14 @@ APP_STYLE = """
   [data-testid="stSidebarUserContent"] { padding: 1rem 0; }
 
   /* Seiteninhalt */
+  [data-testid="stMain"] { scrollbar-gutter: stable; }
   [data-testid="stMainBlockContainer"] { padding: calc(var(--bar-height) + 1.75rem) 2.5rem 3rem; max-width: 100rem; }
   [class*="st-key-page-title"] { border-bottom: 2px solid var(--olive); padding-bottom: .5rem; min-height: 3.1rem; }
   [class*="st-key-page-title"] h1 { padding: 0; }
   /* Fixer Seitenkopf: bleibt beim Scrollen unter der Kopfzeile stehen */
-  [data-testid="stLayoutWrapper"]:has(> .st-key-page-head) { position: sticky; top: var(--bar-height); z-index: 20; margin-top: -1.75rem; }
+  [data-testid="stLayoutWrapper"]:has(> .st-key-page-head) { position: sticky; top: var(--bar-height); z-index: 20; margin-top: -1.25rem; }
   .st-key-page-head { background: #fff; padding: 1.25rem 0 .6rem; border-bottom: 1px solid var(--rule); }
+  .st-key-page-head:not(:has(.st-key-cost-summary, .st-key-compare-row-head)) { border-bottom: 0; padding-bottom: 0; }
   [data-testid="stMain"] h2, [data-testid="stMain"] h3 { color: var(--olive-dark); }
 
   /* Auswahlzeilen: Balken links und farbige Fläche */
@@ -608,6 +610,19 @@ def _cost_step(projects, work, revision, catalog, viewer, quantities):
         show_viewer(work.ifc_name, work.ifc_digest, viewer, None if work.position == Position.LAND else work.position)
 
 
+def _variant_choice(work: Project, page: str) -> list[str]:
+    """Reiter wie auf der Kostenseite, aber mit mehreren aktiven Varianten."""
+    labels = _variant_labels(work)
+    hidden = st.session_state.setdefault(f"{page}-hidden-{work.id}", set())
+    with st.container(horizontal=True, gap="small", key=f"variant-tabs-{page}"):
+        for variant_id, label in labels.items():
+            if st.button(label, key=f"variant-{page}-{work.id}-{variant_id}",
+                         type="tertiary" if variant_id in hidden else "primary"):
+                hidden.symmetric_difference_update({variant_id})
+                st.rerun()
+    return [variant_id for variant_id in labels if variant_id not in hidden]
+
+
 def _comparison_row(key: str, cells: list[str]):
     with st.container(key=f"compare-row-{key}"):
         for column, text in zip(st.columns((1.6, 1, *[1.6] * (len(cells) - 2)), gap="small", wrap=False), cells, strict=True):
@@ -616,16 +631,9 @@ def _comparison_row(key: str, cells: list[str]):
 
 def _comparison_step(work: Project, quantities: ModelQuantities):
     labels = _variant_labels(work)
-    hidden = st.session_state.setdefault(f"compare-hidden-{work.id}", set())
     with st.container(key="page-head"):
         _page_title(STEPS[4][0])
-        with st.container(horizontal=True, gap="small", key="variant-tabs-compare"):
-            for variant_id, label in labels.items():
-                if st.button(label, key=f"compare-{work.id}-{variant_id}",
-                             type="tertiary" if variant_id in hidden else "primary"):
-                    hidden.symmetric_difference_update({variant_id})
-                    st.rerun()
-        selected = [variant_id for variant_id in labels if variant_id not in hidden]
+        selected = _variant_choice(work, "compare")
         if selected:
             _comparison_row("head", ["**Kostenposition**", "**Menge**", *(f"**{_plain(labels[key])}**" for key in selected)])
     if not selected:
@@ -657,10 +665,11 @@ def _comparison_step(work: Project, quantities: ModelQuantities):
 
 def _export_step(work: Project, quantities: ModelQuantities):
     labels = _variant_labels(work)
-    selected = st.multiselect("Varianten für den Export", list(labels), default=[work.active_variant_id],
-                              format_func=labels.__getitem__, key=f"export-{work.id}")
+    with st.container(key="page-head"):
+        _page_title(STEPS[5][0])
+        selected = _variant_choice(work, "export")
     if not selected:
-        st.caption("Wählt mindestens eine Variante.")
+        st.caption("Wählt oben mindestens eine Variante.")
         return
     reports = []
     for variant_id in selected:
@@ -673,8 +682,10 @@ def _export_step(work: Project, quantities: ModelQuantities):
     with st.container(horizontal=True, gap="small"):
         st.download_button("Excel herunterladen", export_excel(reports, work.ifc_name), file_name="IFC-Kostenvergleich.xlsx",
                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", on_click="ignore")
-        st.download_button("PDF herunterladen", export_pdf(reports, work.ifc_name), file_name="IFC-Kostenvergleich.pdf",
-                           mime="application/pdf", on_click="ignore")
+        st.download_button("PDF zusammen", export_pdf(reports, work.ifc_name), file_name="IFC-Kostenvergleich.pdf",
+                           mime="application/pdf", on_click="ignore", help="Alle ausgewählten Varianten in einem Dokument")
+        st.download_button("PDF einzeln", export_pdf_zip(reports, work.ifc_name), file_name="IFC-Kostenvergleich-PDF.zip",
+                           mime="application/zip", on_click="ignore", help="Ein Dokument pro ausgewählte Variante, als ZIP")
 
 
 def _load_model(projects: ProjectStore, work: Project):
@@ -706,8 +717,6 @@ def run():
         if show_list:
             _project_list(projects, catalogs, project_id)
             return
-        if work.step == 5:
-            _page_title(STEPS[5][0])
         viewer = quantities = None
         if work.ifc_digest and work.step >= 3:
             try:

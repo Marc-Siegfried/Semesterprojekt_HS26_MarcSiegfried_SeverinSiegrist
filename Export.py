@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from html import escape
 from io import BytesIO
+import re
+from zipfile import ZIP_DEFLATED, ZipFile
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -253,4 +255,14 @@ def export_pdf(variants: Sequence[ExportVariant], ifc_name: str) -> bytes:
         page.append(KeepInFrame(available_width, available_height, body, mode="shrink"))
 
     document.build(page)
+    return buffer.getvalue()
+
+
+def export_pdf_zip(variants: Sequence[ExportVariant], ifc_name: str) -> bytes:
+    """Ein PDF pro Variante. Die Nummer hält gleich lautende Dateinamen auseinander."""
+    buffer = BytesIO()
+    with ZipFile(buffer, "w", ZIP_DEFLATED) as archive:
+        for index, variant in enumerate(variants, start=1):
+            name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', "_", variant.name)[:80].rstrip(" .")
+            archive.writestr(f"{index:02d} {name}.pdf", export_pdf([variant], ifc_name))
     return buffer.getvalue()
